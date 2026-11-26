@@ -1,10 +1,8 @@
-import { Portfolio } from "./Portfolio";
-import { getLeetCodeStats } from "./lib/leetcode";
+import type { Metadata } from "next";
+import { Home } from "./components/Home";
 
-export const revalidate = 900;
+export const metadata: Metadata = { alternates: { canonical: "/" } };
 
-export default async function Page() {
-  const leetcode = await getLeetCodeStats();
-
-  return <Portfolio leetcode={leetcode} />;
+export default function Page() {
+  return <Home />;
 }

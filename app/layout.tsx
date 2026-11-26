@@ -1,35 +1,38 @@
+import "@fontsource-variable/source-serif-4/wght.css";
+import "@fontsource-variable/source-serif-4/wght-italic.css";
+import "@fontsource-variable/geist/wght.css";
+import "@fontsource-variable/geist-mono/wght.css";
 import "./globals.css";
 import type { Metadata } from "next";
-import React, { ReactNode } from "react";
+import type { ReactNode } from "react";
+import { Appearance } from "./components/Appearance";
+import { SiteHeader, SiteFooter } from "./components/SiteShell";
+import { identity } from "./data/site";
+
+const description =
+  "Shoaib Sadiq Salehmohamed’s portfolio of reliable AI research, numerical optimization, and systems engineering.";
 
 export const metadata: Metadata = {
-  title: "Shoaib Sadiq Salehmohamed — AI Researcher & Systems Engineer",
-  description:
-    "AI researcher and systems engineer working across reliable language models, cyber threat intelligence, autonomous robotics, and full-stack products.",
-  openGraph: {
-    title: "Shoaib Sadiq Salehmohamed — AI Researcher & Systems Engineer",
-    description:
-      "Researching how intelligent systems fail—and engineering products that can respond.",
-    type: "website",
-    url: "https://shoaibssm.me",
-    siteName: "Shoaib SSM",
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Shoaib Sadiq Salehmohamed — AI Researcher & Systems Engineer",
-    description:
-      "Reliable language models, cyber threat intelligence, autonomous robotics, and full-stack systems.",
-  },
-  alternates: {
-    canonical: "https://shoaibssm.me",
-  },
   metadataBase: new URL("https://shoaibssm.me"),
+  title: { default: `${identity.name} · Research & systems`, template: "%s · Shoaib SSM" },
+  description,
+  openGraph: { title: identity.name, description, type: "website", siteName: "Shoaib SSM" },
+  twitter: { card: "summary", title: identity.name, description },
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="en" className="dark">
-      <body>{children}</body>
+    <html lang="en" suppressHydrationWarning>
+      <body>
+        <Appearance>
+          <a href="#main" className="skip-link">
+            Skip to content
+          </a>
+          <SiteHeader />
+          {children}
+          <SiteFooter />
+        </Appearance>
+      </body>
     </html>
   );
 }

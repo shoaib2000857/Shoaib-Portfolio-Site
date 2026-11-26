@@ -197,12 +197,12 @@ export const education = [
     school: "Indian Institute of Technology Madras",
     degree: "BS · Data Science and Applications",
     period: "2024 — 2028",
-    score: "CGPA 8.85 / 10",
+    score: "CGPA 8.8 / 10",
   },
   {
     school: "Keshav Memorial Institute of Technology",
     degree: "B.Tech · Computer Science and Engineering",
     period: "2024 — 2028",
-    score: "CGPA 8.75 / 10",
+    score: "CGPA 8.65 / 10",
   },
 ] as const;

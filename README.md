@@ -1,136 +1,28 @@
-# Shoaib Portfolio Site
+# Shoaib SSM
 
-Sci-fi portfolio experience for Shoaib Sadiq Salehmohamed built with Next.js 14, TypeScript, Tailwind CSS, and Framer Motion.
+A Next.js App Router portfolio for Shoaib Sadiq Salehmohamed. The site includes selected engineering work, publications, a public repository archive, and a résumé.
 
-## Overview
+## Run locally
 
-This version of the site is a full redesign focused on:
-
-- Dark purple and deep pink visual language
-- Motion-heavy, high-tech presentation
-- Centralized portfolio content for easier updates
-- A cleaner Next.js `app/` architecture instead of the old template-style setup
-
-The active site now lives in `app/`. The old `src/` folder is legacy code from the earlier portfolio version and is no longer part of the current app flow.
-
-## Stack
-
-- Next.js 14
-- React 18
-- TypeScript
-- Tailwind CSS
-- Framer Motion
-
-## Project Structure
-
-```text
-app/
-  components/
-    AmbientBackground.tsx
-    CustomCursor.tsx
-    ScrollProgress.tsx
-    SectionHeading.tsx
-    SiteHeader.tsx
-  data/
-    portfolio.ts
-  sections/
-    About.tsx
-    Achievements.tsx
-    Certifications.tsx
-    Contact.tsx
-    Education.tsx
-    Footer.tsx
-    Hero.tsx
-    Projects.tsx
-  globals.css
-  layout.tsx
-  page.tsx
-```
-
-## Main Customization Point
-
-Most content is driven from:
-
-- `app/data/portfolio.ts`
-
-That file controls:
-
-- Hero copy
-- Navigation labels
-- Stats
-- Skill and stack groups
-- Project cards
-- Education and milestone timeline
-- Certifications
-- Contact links
-
-If you want to change text, links, credentials, or projects, start there first.
-
-## Design System Notes
-
-The global theme and animation styling live in:
-
-- `app/globals.css`
-
-This includes:
-
-- Purple/pink color tokens
-- Ambient background graphics
-- Glass panels and glow treatments
-- Reactor-style hero visuals
-- Timeline styling
-- Form styling
-- Cursor behavior
-
-## Development
-
-Install dependencies:
-
-```bash
-npm install
-```
-
-Run the dev server:
-
-```bash
+```sh
+npm ci
 npm run dev
 ```
 
-Open:
+Open `http://localhost:3000`. To check a change, run `npm run lint`, `npm run type-check`, and `npm run build`. Use `npm start` to preview the production build.
 
-```text
-http://localhost:3000
-```
+## Where to edit
 
-## Scripts
+| File | Content |
+| --- | --- |
+| `app/data/work.ts` | Project descriptions, case studies, and verified public links |
+| `app/data/site.ts` | Contact, research, experience, education, and technologies |
+| `app/data/projectArchive.ts` | Public repository fields used by the archive |
+| `app/globals.css` | Colour, typography, responsive layouts, and motion |
+| `app/components/ObjectiveField.tsx` | Interactive illustrative surface on the homepage |
 
-```bash
-npm run dev
-npm run build
-npm run start
-npm run lint
-npm run type-check
-```
+The project catalogue is at `/projects`, with case studies at `/projects/[slug]` and the complete public snapshot at `/projects/archive`. Research and experience have dedicated pages. The résumé link serves the existing public PDF under `public/resume/`.
 
-## Verification
+The palette uses paper and forest in light mode and graphite and sage in dark mode. Source Serif 4, Geist, and Geist Mono are self-hosted via Fontsource. The theme switch uses next-themes and motion uses CSS, the Web Animations API, and Canvas. The surfaces and geometric covers are original illustrations. Add project screenshots or research figures only when verified public assets are available.
 
-Current checks used for this revamp:
-
-- `npm run type-check`
-- `npm run lint`
-
-## Deployment
-
-Standard Next.js deployment works for this project. Common options:
-
-- Vercel
-- Netlify
-- A custom Node.js host
-
-If you deploy to GitHub Pages, you will need a static export setup first. The current app is structured as a Next.js application, not the original static template.
-
-## Notes
-
-- The active site is the Next.js app under `app/`.
-- `.eslintignore` excludes the old legacy `src/` version from linting.
-- The current contact form posts to the existing Formspree endpoint configured in `app/sections/Contact.tsx`.
+The homepage builds without third-party requests. About links to LeetCode with a recorded contest rating. The archive accepts rows marked public and sends only repository names, GitHub links, ownership, language, year, and fork status to the browser.

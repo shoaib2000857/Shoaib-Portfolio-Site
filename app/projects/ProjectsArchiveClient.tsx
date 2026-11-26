@@ -1,196 +1,108 @@
 "use client";
 
-import { motion, useReducedMotion } from "framer-motion";
-import { useMemo, useState } from "react";
-import type { ProjectArchiveItem, ProjectArchiveSummary } from "../data/projectArchive";
+import { useState } from "react";
+import type { ProjectArchiveItem } from "../data/projectArchive";
 
-type ProjectsArchiveClientProps = {
-  projects: ProjectArchiveItem[];
-  summary: ProjectArchiveSummary;
-};
-
-type SourceFilter = "all" | "user" | "org";
-type RepoKindFilter = "all" | "originals" | "forks";
-
-function Arrow({ diagonal = false }: { diagonal?: boolean }) {
-  return (
-    <svg
-      viewBox="0 0 20 20"
-      aria-hidden="true"
-      className={diagonal ? "icon icon-diagonal" : "icon"}
-    >
-      <path d={diagonal ? "M5 15 15 5M7 5h8v8" : "M4 10h12m-4-4 4 4-4 4"} />
-    </svg>
-  );
-}
-
-export function ProjectsArchiveClient({ projects, summary }: ProjectsArchiveClientProps) {
-  const [search, setSearch] = useState("");
-  const [sourceFilter, setSourceFilter] = useState<SourceFilter>("all");
-  const [repoKindFilter, setRepoKindFilter] = useState<RepoKindFilter>("all");
-  const [ownerFilter, setOwnerFilter] = useState("all");
-  const reduceMotion = useReducedMotion();
-
-  const owners = useMemo(
-    () =>
-      Array.from(new Set(projects.map((project) => project.ownerLogin))).sort((a, b) =>
-        a.localeCompare(b)
-      ),
-    [projects]
-  );
-
-  const visibleProjects = useMemo(() => {
-    const normalizedSearch = search.trim().toLowerCase();
-
-    return projects.filter((project) => {
-      const matchesSearch = !normalizedSearch || project.searchText.includes(normalizedSearch);
-      const matchesSource = sourceFilter === "all" || project.sourceType === sourceFilter;
-      const matchesRepoKind =
-        repoKindFilter === "all" || (repoKindFilter === "forks" ? project.isFork : !project.isFork);
-      const matchesOwner = ownerFilter === "all" || project.ownerLogin === ownerFilter;
-
-      return matchesSearch && matchesSource && matchesRepoKind && matchesOwner;
-    });
-  }, [ownerFilter, projects, repoKindFilter, search, sourceFilter]);
+export function ProjectsArchiveClient({ projects }: { projects: ProjectArchiveItem[] }) {
+  const [query, setQuery] = useState("");
+  const [source, setSource] = useState("");
+  const [kind, setKind] = useState("");
+  const [owner, setOwner] = useState("");
+  const [language, setLanguage] = useState("");
+  const owners = [...new Set(projects.map((project) => project.owner))].sort();
+  const languages = [
+    ...new Set(projects.flatMap((project) => (project.language ? [project.language] : []))),
+  ].sort();
+  const terms = query.toLowerCase().trim().split(/\s+/).filter(Boolean);
+  const visible = projects.filter((project) => {
+    const haystack = [
+      project.fullName,
+      project.language,
+      project.source,
+      project.kind,
+      project.year,
+    ]
+      .join(" ")
+      .toLowerCase();
+    return (
+      terms.every((term) => haystack.includes(term)) &&
+      (!source || project.source === source) &&
+      (!kind || project.kind === kind) &&
+      (!owner || project.owner === owner) &&
+      (!language || project.language === language)
+    );
+  });
 
   return (
-    <section className="archive-section">
-      <div className="archive-stats" aria-label="Repository archive summary">
-        {[
-          ["Tracked repositories", summary.totalRepositories],
-          ["Original builds", summary.originalRepositories],
-          ["Contribution forks", summary.forkedRepositories],
-          ["Detected live links", summary.liveProjects],
-        ].map(([label, value]) => (
-          <div className="archive-stat" key={label}>
-            <span>{label}</span>
-            <strong>{value}</strong>
-          </div>
-        ))}
+    <>
+      <div className="archive-filters">
+        <label>
+          Search
+          <input
+            type="search"
+            placeholder="Repository, language, or year"
+            value={query}
+            onChange={(event) => setQuery(event.target.value)}
+          />
+        </label>
+        <label>
+          Source
+          <select value={source} onChange={(event) => setSource(event.target.value)}>
+            <option value="">All sources</option>
+            <option>Personal</option>
+            <option>Team</option>
+          </select>
+        </label>
+        <label>
+          Kind
+          <select value={kind} onChange={(event) => setKind(event.target.value)}>
+            <option value="">All kinds</option>
+            <option>Original</option>
+            <option>Fork</option>
+          </select>
+        </label>
+        <label>
+          Owner
+          <select value={owner} onChange={(event) => setOwner(event.target.value)}>
+            <option value="">All owners</option>
+            {owners.map((item) => (
+              <option key={item}>{item}</option>
+            ))}
+          </select>
+        </label>
+        <label>
+          Language
+          <select value={language} onChange={(event) => setLanguage(event.target.value)}>
+            <option value="">All languages</option>
+            {languages.map((item) => (
+              <option key={item}>{item}</option>
+            ))}
+          </select>
+        </label>
       </div>
-
-      <div className="archive-controls">
-        <div className="archive-control-head">
-          <h2>Find a repository</h2>
-          <p>
-            Showing {visibleProjects.length} of {summary.totalRepositories} public repositories
-          </p>
-        </div>
-
-        <div className="filter-grid">
-          <label className="filter-field">
-            <span>Search</span>
-            <input
-              value={search}
-              onChange={(event) => setSearch(event.target.value)}
-              placeholder="Name, stack, owner, or keyword"
-              type="search"
-            />
-          </label>
-          <label className="filter-field">
-            <span>Source</span>
-            <select
-              value={sourceFilter}
-              onChange={(event) => setSourceFilter(event.target.value as SourceFilter)}
-            >
-              <option value="all">All sources</option>
-              <option value="user">Personal account</option>
-              <option value="org">Team organizations</option>
-            </select>
-          </label>
-          <label className="filter-field">
-            <span>Repository kind</span>
-            <select
-              value={repoKindFilter}
-              onChange={(event) => setRepoKindFilter(event.target.value as RepoKindFilter)}
-            >
-              <option value="all">Originals and forks</option>
-              <option value="originals">Original builds</option>
-              <option value="forks">Contribution forks</option>
-            </select>
-          </label>
-          <label className="filter-field">
-            <span>Owner</span>
-            <select value={ownerFilter} onChange={(event) => setOwnerFilter(event.target.value)}>
-              <option value="all">All owners</option>
-              {owners.map((owner) => (
-                <option key={owner} value={owner}>
-                  {owner}
-                </option>
-              ))}
-            </select>
-          </label>
-        </div>
-
-        <div className="language-row">
-          {summary.topLanguages.map((language) => (
-            <span key={language.label}>
-              {language.label} · {language.count}
-            </span>
+      <p className="mono result-count" aria-live="polite">
+        Showing {visible.length} of {projects.length} repositories
+      </p>
+      {visible.length ? (
+        <ul className="archive-list">
+          {visible.map((project) => (
+            <li key={project.fullName}>
+              <a href={project.githubUrl} className="archive-item">
+                <span>
+                  <strong>{project.name}</strong>
+                  <small>{project.fullName}</small>
+                </span>
+                <span className="archive-item-meta mono">
+                  {[project.language, project.kind, project.year].filter(Boolean).join(" · ")}
+                </span>
+                <span aria-hidden="true">↗</span>
+              </a>
+            </li>
           ))}
-        </div>
-      </div>
-
-      {visibleProjects.length > 0 ? (
-        <div className="archive-grid" id="archive-grid">
-          {visibleProjects.map((project) => (
-            <motion.article layout={!reduceMotion} className="archive-card" key={project.id}>
-              <div className="archive-card-meta">
-                <span>{project.sourceType === "org" ? "Team repo" : "Personal"}</span>
-                <span>{project.isFork ? "Contribution fork" : "Original"}</span>
-                {project.primaryLanguage && <span>{project.primaryLanguage}</span>}
-                {project.isArchived && <span>Archived</span>}
-              </div>
-
-              <h3>{project.name}</h3>
-              <p className="archive-card-owner">{project.fullName}</p>
-              <p className="archive-card-summary">{project.summary}</p>
-
-              <div className="tag-row">
-                {project.stack.slice(0, 6).map((item) => (
-                  <span key={item}>{item}</span>
-                ))}
-                {project.topics.slice(0, 3).map((topic) => (
-                  <span key={topic}>#{topic}</span>
-                ))}
-              </div>
-
-              <div className="archive-card-details">
-                <span>Updated {project.pushedAtLabel}</span>
-                <span>{project.totalTreeEntries} files</span>
-                <span>{project.stars} stars</span>
-                <span>{project.forks} forks</span>
-              </div>
-
-              <div className="archive-card-links">
-                <a
-                  href={project.githubUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-link"
-                >
-                  Repository <Arrow diagonal />
-                </a>
-                {project.liveLinks.slice(0, 2).map((link, linkIndex) => (
-                  <a
-                    href={link}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="quiet-link"
-                    key={link}
-                  >
-                    {linkIndex === 0 ? "Live build" : "Alternate link"} <Arrow diagonal />
-                  </a>
-                ))}
-              </div>
-            </motion.article>
-          ))}
-        </div>
+        </ul>
       ) : (
-        <div className="empty-state">
-          <p>No repositories match those filters. Try a broader search.</p>
-        </div>
+        <p className="archive-empty">No repositories match these filters.</p>
       )}
-    </section>
+    </>
   );
 }
