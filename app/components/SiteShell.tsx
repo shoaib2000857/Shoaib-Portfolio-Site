@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 import { identity } from "../data/site";
 import { ThemeToggle } from "./Appearance";
 import { MainNav } from "./MainNav";
@@ -8,9 +9,14 @@ export function SiteHeader() {
     <header className="site-head">
       <div className="wrap site-head-inner">
         <Link href="/" className="brand" aria-label="Shoaib SSM, home">
-          <span aria-hidden="true" className="brand-mark">
-            S
-          </span>
+          <Image
+            className="brand-medallion"
+            src="/images/ssm-medallion.webp"
+            alt=""
+            width={48}
+            height={48}
+            unoptimized
+          />
           shoaibssm<span className="brand-period">.</span>
         </Link>
         <MainNav />

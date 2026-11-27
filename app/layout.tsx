@@ -14,6 +14,7 @@ const description =
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://shoaibssm.me"),
+  icons: { icon: { url: "/images/ssm-medallion.webp", sizes: "192x192", type: "image/webp" } },
   title: { default: `${identity.name} · Research & systems`, template: "%s · Shoaib SSM" },
   description,
   openGraph: { title: identity.name, description, type: "website", siteName: "Shoaib SSM" },
