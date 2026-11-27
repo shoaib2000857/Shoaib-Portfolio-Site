@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { identity } from "../data/site";
 import { ThemeToggle } from "./Appearance";
+import { MainNav } from "./MainNav";
 
 export function SiteHeader() {
   return (
@@ -12,11 +13,7 @@ export function SiteHeader() {
           </span>
           shoaibssm<span className="brand-period">.</span>
         </Link>
-        <nav aria-label="Main navigation">
-          <Link href="/projects">Work</Link>
-          <Link href="/research">Research</Link>
-          <Link href="/about">About</Link>
-        </nav>
+        <MainNav />
         <div className="header-actions">
           <ThemeToggle />
           <a href={identity.resume} className="resume-link">
@@ -35,7 +32,7 @@ export function SiteFooter() {
         <div className="footer-main">
           <div>
             <p className="eyebrow">Contact</p>
-            <h2>Let’s talk.</h2>
+            <h2>Get in touch.</h2>
           </div>
           <div className="footer-contact">
             <p>I’m open to research collaborations and engineering opportunities.</p>

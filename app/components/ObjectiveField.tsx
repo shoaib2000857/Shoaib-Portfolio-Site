@@ -46,13 +46,13 @@ function paint(
     height * 0.54,
     width * 0.57
   );
-  glow.addColorStop(0, "#354e3e");
-  glow.addColorStop(0.62, "#172d27");
-  glow.addColorStop(1, "#101e19");
+  glow.addColorStop(0, "#253043");
+  glow.addColorStop(0.62, "#111722");
+  glow.addColorStop(1, "#090d13");
   ctx.fillStyle = glow;
   ctx.fillRect(0, 0, width, height);
 
-  ctx.fillStyle = "#c6d7b4";
+  ctx.fillStyle = "#bdcde2";
   ctx.globalAlpha = 0.18;
   for (let x = 15; x < width; x += 22) {
     for (let y = 15; y < height; y += 22) ctx.fillRect(x, y, 1, 1);
@@ -74,13 +74,13 @@ function paint(
     }
     ctx.strokeStyle =
       row % 5 === 0
-        ? "rgba(218,230,178,0.7)"
-        : `rgba(161,193,150,${0.34 + (brightness / segments) * 0.35})`;
+        ? "rgba(193,208,232,0.7)"
+        : `rgba(161,182,210,${0.34 + (brightness / segments) * 0.35})`;
     ctx.lineWidth = row % 5 === 0 ? 1 : 0.7;
     ctx.stroke();
   }
 
-  ctx.strokeStyle = "rgba(168,195,160,0.23)";
+  ctx.strokeStyle = "rgba(161,184,209,0.23)";
   ctx.lineWidth = 0.7;
   for (let col = 0; col <= 22; col++) {
     const x = -1.12 + (col / 22) * 2.24;
@@ -99,7 +99,7 @@ function paint(
     [-0.26, 0.22],
     [0.1, 0.36],
   ] as const;
-  ctx.strokeStyle = "#e9de9f";
+  ctx.strokeStyle = "#ffc38f";
   ctx.lineWidth = 1.55;
   ctx.beginPath();
   const nodes = path.map(([x, y]) => project(x, y));
@@ -115,7 +115,7 @@ function paint(
   nodes.slice(0, Math.floor(progress) + 1).forEach(([px, py], index) => {
     ctx.beginPath();
     ctx.arc(px, py, index === nodes.length - 1 ? 4.3 : 2.5, 0, Math.PI * 2);
-    ctx.fillStyle = "#eee5ae";
+    ctx.fillStyle = "#ffd8ac";
     ctx.fill();
   });
 }

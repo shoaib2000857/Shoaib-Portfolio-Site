@@ -13,16 +13,25 @@ Open `http://localhost:3000`. To check a change, run `npm run lint`, `npm run ty
 
 ## Where to edit
 
-| File | Content |
-| --- | --- |
-| `app/data/work.ts` | Project descriptions, case studies, and verified public links |
-| `app/data/site.ts` | Contact, research, experience, education, and technologies |
-| `app/data/projectArchive.ts` | Public repository fields used by the archive |
-| `app/globals.css` | Colour, typography, responsive layouts, and motion |
-| `app/components/ObjectiveField.tsx` | Interactive illustrative surface on the homepage |
+| File                                | Content                                                       |
+| ----------------------------------- | ------------------------------------------------------------- |
+| `app/data/work.ts`                  | Project descriptions, case studies, and verified public links |
+| `app/data/site.ts`                  | Contact, research, experience, education, and technologies    |
+| `app/data/projectArchive.ts`        | Public repository fields used by the archive                  |
+| `app/globals.css`                   | Colour, typography, responsive layouts, and motion            |
+| `app/components/ObjectiveField.tsx` | Interactive objective surface beside the Niryukti feature     |
 
 The project catalogue is at `/projects`, with case studies at `/projects/[slug]` and the complete public snapshot at `/projects/archive`. Research and experience have dedicated pages. The résumé link serves the existing public PDF under `public/resume/`.
 
-The palette uses paper and forest in light mode and graphite and sage in dark mode. Source Serif 4, Geist, and Geist Mono are self-hosted via Fontsource. The theme switch uses next-themes and motion uses CSS, the Web Animations API, and Canvas. The surfaces and geometric covers are original illustrations. Add project screenshots or research figures only when verified public assets are available.
+## Visual sources and components
 
-The homepage builds without third-party requests. About links to LeetCode with a recorded contest rating. The archive accepts rows marked public and sends only repository names, GitHub links, ownership, language, year, and fork status to the browser.
+The default appearance uses charcoal, muted amber, and archival lunar photography. Source Serif 4 and Geist are self-hosted via Fontsource. The alternate appearance uses warm white surfaces. Motion respects the visitor’s reduced-motion preference.
+
+- The homepage photograph is William Anders’ _Earthrise_, Apollo 8, December 1968. [NASA Image and Video Library](https://images.nasa.gov/details/as08-14-2383)
+- The SARPulse panel uses the project’s HH backscatter layer from the Brahmaputra–Majuli investigation, acquired on October 14, 2026. The Niryukti canvas is an illustrative surface. [SARPulse](https://github.com/shoaib2000857/Sarpulse)
+- The primary work link adapts Magic UI’s MIT-licensed Interactive Hover Button by Dillion Verma, with credit to Aayush Bharti. The project includes the upstream license in `licenses/magic-ui.txt`. [21st.dev listing](https://preview.21st.dev/%40dillionverma/components/interactive-hover-button) · [Upstream component](https://magicui.design/docs/components/interactive-hover-button)
+- The main navigation and catalogue filters use Radix primitives. Icons come from Lucide. [Radix UI](https://www.radix-ui.com/primitives) · [Lucide](https://lucide.dev)
+
+## Repository inventory
+
+Run `node scripts/refresh-public-archive.mjs` with an authenticated GitHub CLI to refresh the archive. The script checks current visibility, includes public personal repositories, and reconciles earlier team projects and GitHub’s public contribution list. It deduplicates by repository ID and writes public metadata to `app/data/public-repositories.json`. Major private projects have manually edited case studies and explicit source visibility in `app/data/work.ts`.

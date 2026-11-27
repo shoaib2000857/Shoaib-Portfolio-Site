@@ -33,7 +33,10 @@ export default function ProjectPage({ params }: Props) {
         ← All projects
       </Link>
       <header className="interior-head detail-head">
-        <p className="eyebrow">{project.category}</p>
+        <p className="eyebrow">
+          {project.category}
+          {project.privateSource && " · Private repository"}
+        </p>
         <h1>{project.name}</h1>
         <p>{project.summary}</p>
         <Stack items={project.stack} />
@@ -56,6 +59,12 @@ export default function ProjectPage({ params }: Props) {
           <h2>Outcome</h2>
           <p>{project.result}</p>
         </section>
+        {project.designNote && (
+          <section data-reveal>
+            <h2>Design notes</h2>
+            <p>{project.designNote}</p>
+          </section>
+        )}
       </div>
       <Link className="next-project" href={`/projects/${nextProject.slug}`}>
         <span className="eyebrow">Next project</span>

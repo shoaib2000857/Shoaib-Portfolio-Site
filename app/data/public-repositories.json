@@ -1,0 +1,962 @@
+[
+  {
+    "name": "power-bi-repo",
+    "fullName": "Adarsh7448/power-bi-repo",
+    "githubUrl": "https://github.com/Adarsh7448/power-bi-repo",
+    "language": null,
+    "owner": "Adarsh7448",
+    "source": "Team",
+    "kind": "Original",
+    "year": "2026"
+  },
+  {
+    "name": "hacksprint",
+    "fullName": "as-ga/hacksprint",
+    "githubUrl": "https://github.com/as-ga/hacksprint",
+    "language": "JavaScript",
+    "owner": "as-ga",
+    "source": "Team",
+    "kind": "Original",
+    "year": "2025"
+  },
+  {
+    "name": "CerynthOS",
+    "fullName": "CerynthOS/CerynthOS",
+    "githubUrl": "https://github.com/CerynthOS/CerynthOS",
+    "language": "Rust",
+    "owner": "CerynthOS",
+    "source": "Team",
+    "kind": "Original",
+    "year": "2026"
+  },
+  {
+    "name": "Sundarbans-House_Vue",
+    "fullName": "Code-Samar/Sundarbans-House_Vue",
+    "githubUrl": "https://github.com/Code-Samar/Sundarbans-House_Vue",
+    "language": "Vue",
+    "owner": "Code-Samar",
+    "source": "Team",
+    "kind": "Original",
+    "year": "2026"
+  },
+  {
+    "name": "MIC-26",
+    "fullName": "DevXOmar/MIC-26",
+    "githubUrl": "https://github.com/DevXOmar/MIC-26",
+    "language": "JavaScript",
+    "owner": "DevXOmar",
+    "source": "Team",
+    "kind": "Original",
+    "year": "2025"
+  },
+  {
+    "name": "samyak",
+    "fullName": "DevXOmar/samyak",
+    "githubUrl": "https://github.com/DevXOmar/samyak",
+    "language": "Python",
+    "owner": "DevXOmar",
+    "source": "Team",
+    "kind": "Original",
+    "year": "2026"
+  },
+  {
+    "name": "Frontend",
+    "fullName": "Jivraj-18/Frontend",
+    "githubUrl": "https://github.com/Jivraj-18/Frontend",
+    "language": null,
+    "owner": "Jivraj-18",
+    "source": "Team",
+    "kind": "Fork",
+    "year": "2025"
+  },
+  {
+    "name": "p8",
+    "fullName": "naveenlx111-svg/p8",
+    "githubUrl": "https://github.com/naveenlx111-svg/p8",
+    "language": "Python",
+    "owner": "naveenlx111-svg",
+    "source": "Team",
+    "kind": "Original",
+    "year": "2026"
+  },
+  {
+    "name": "Nyaya-AI-FrontEnd",
+    "fullName": "Nyaya-AI/Nyaya-AI-FrontEnd",
+    "githubUrl": "https://github.com/Nyaya-AI/Nyaya-AI-FrontEnd",
+    "language": "TypeScript",
+    "owner": "Nyaya-AI",
+    "source": "Team",
+    "kind": "Original",
+    "year": "2025"
+  },
+  {
+    "name": "pytorch",
+    "fullName": "pytorch/pytorch",
+    "githubUrl": "https://github.com/pytorch/pytorch",
+    "language": "Python",
+    "owner": "pytorch",
+    "source": "Team",
+    "kind": "Original",
+    "year": "2016"
+  },
+  {
+    "name": "afterhours",
+    "fullName": "recursekmit/afterhours",
+    "githubUrl": "https://github.com/recursekmit/afterhours",
+    "language": "TypeScript",
+    "owner": "recursekmit",
+    "source": "Team",
+    "kind": "Original",
+    "year": "2026"
+  },
+  {
+    "name": "Recurse-Website",
+    "fullName": "recursekmit/Recurse-Website",
+    "githubUrl": "https://github.com/recursekmit/Recurse-Website",
+    "language": "JavaScript",
+    "owner": "recursekmit",
+    "source": "Team",
+    "kind": "Original",
+    "year": "2026"
+  },
+  {
+    "name": "100-Days-Of-Code",
+    "fullName": "shoaib2000857/100-Days-Of-Code",
+    "githubUrl": "https://github.com/shoaib2000857/100-Days-Of-Code",
+    "language": "Python",
+    "owner": "shoaib2000857",
+    "source": "Personal",
+    "kind": "Original",
+    "year": "2024"
+  },
+  {
+    "name": "100DAYS_OF_100WEBPROJECTS-GSSOC",
+    "fullName": "shoaib2000857/100DAYS_OF_100WEBPROJECTS-GSSOC",
+    "githubUrl": "https://github.com/shoaib2000857/100DAYS_OF_100WEBPROJECTS-GSSOC",
+    "language": "HTML",
+    "owner": "shoaib2000857",
+    "source": "Personal",
+    "kind": "Fork",
+    "year": "2025"
+  },
+  {
+    "name": "24f2000857_git_challenge_lab",
+    "fullName": "shoaib2000857/24f2000857_git_challenge_lab",
+    "githubUrl": "https://github.com/shoaib2000857/24f2000857_git_challenge_lab",
+    "language": "Python",
+    "owner": "shoaib2000857",
+    "source": "Personal",
+    "kind": "Original",
+    "year": "2025"
+  },
+  {
+    "name": "Aerosense",
+    "fullName": "shoaib2000857/Aerosense",
+    "githubUrl": "https://github.com/shoaib2000857/Aerosense",
+    "language": null,
+    "owner": "shoaib2000857",
+    "source": "Personal",
+    "kind": "Fork",
+    "year": "2025"
+  },
+  {
+    "name": "Aetheria",
+    "fullName": "shoaib2000857/Aetheria",
+    "githubUrl": "https://github.com/shoaib2000857/Aetheria",
+    "language": "HTML",
+    "owner": "shoaib2000857",
+    "source": "Personal",
+    "kind": "Original",
+    "year": "2025"
+  },
+  {
+    "name": "Amour-Editorial-Website-Gssoc",
+    "fullName": "shoaib2000857/Amour-Editorial-Website-Gssoc",
+    "githubUrl": "https://github.com/shoaib2000857/Amour-Editorial-Website-Gssoc",
+    "language": "TypeScript",
+    "owner": "shoaib2000857",
+    "source": "Personal",
+    "kind": "Fork",
+    "year": "2025"
+  },
+  {
+    "name": "analyze",
+    "fullName": "shoaib2000857/analyze",
+    "githubUrl": "https://github.com/shoaib2000857/analyze",
+    "language": "HTML",
+    "owner": "shoaib2000857",
+    "source": "Personal",
+    "kind": "Original",
+    "year": "2025"
+  },
+  {
+    "name": "ASTRA-Kavach",
+    "fullName": "shoaib2000857/ASTRA-Kavach",
+    "githubUrl": "https://github.com/shoaib2000857/ASTRA-Kavach",
+    "language": null,
+    "owner": "shoaib2000857",
+    "source": "Personal",
+    "kind": "Original",
+    "year": "2026"
+  },
+  {
+    "name": "AstraOS",
+    "fullName": "shoaib2000857/AstraOS",
+    "githubUrl": "https://github.com/shoaib2000857/AstraOS",
+    "language": "TypeScript",
+    "owner": "shoaib2000857",
+    "source": "Personal",
+    "kind": "Original",
+    "year": "2026"
+  },
+  {
+    "name": "AWS-AI-For-Bharat-2026",
+    "fullName": "shoaib2000857/AWS-AI-For-Bharat-2026",
+    "githubUrl": "https://github.com/shoaib2000857/AWS-AI-For-Bharat-2026",
+    "language": null,
+    "owner": "shoaib2000857",
+    "source": "Personal",
+    "kind": "Original",
+    "year": "2026"
+  },
+  {
+    "name": "cpython",
+    "fullName": "shoaib2000857/cpython",
+    "githubUrl": "https://github.com/shoaib2000857/cpython",
+    "language": "Python",
+    "owner": "shoaib2000857",
+    "source": "Personal",
+    "kind": "Fork",
+    "year": "2025"
+  },
+  {
+    "name": "custom-404",
+    "fullName": "shoaib2000857/custom-404",
+    "githubUrl": "https://github.com/shoaib2000857/custom-404",
+    "language": "HTML",
+    "owner": "shoaib2000857",
+    "source": "Personal",
+    "kind": "Original",
+    "year": "2025"
+  },
+  {
+    "name": "daily-activity-log",
+    "fullName": "shoaib2000857/daily-activity-log",
+    "githubUrl": "https://github.com/shoaib2000857/daily-activity-log",
+    "language": "Python",
+    "owner": "shoaib2000857",
+    "source": "Personal",
+    "kind": "Original",
+    "year": "2025"
+  },
+  {
+    "name": "deploy-smartly",
+    "fullName": "shoaib2000857/deploy-smartly",
+    "githubUrl": "https://github.com/shoaib2000857/deploy-smartly",
+    "language": "TypeScript",
+    "owner": "shoaib2000857",
+    "source": "Personal",
+    "kind": "Original",
+    "year": "2026"
+  },
+  {
+    "name": "DeshDarshan-gssoc",
+    "fullName": "shoaib2000857/DeshDarshan-gssoc",
+    "githubUrl": "https://github.com/shoaib2000857/DeshDarshan-gssoc",
+    "language": "HTML",
+    "owner": "shoaib2000857",
+    "source": "Personal",
+    "kind": "Fork",
+    "year": "2025"
+  },
+  {
+    "name": "ElyonTheGuide",
+    "fullName": "shoaib2000857/ElyonTheGuide",
+    "githubUrl": "https://github.com/shoaib2000857/ElyonTheGuide",
+    "language": "JavaScript",
+    "owner": "shoaib2000857",
+    "source": "Personal",
+    "kind": "Original",
+    "year": "2024"
+  },
+  {
+    "name": "Final-Project",
+    "fullName": "shoaib2000857/Final-Project",
+    "githubUrl": "https://github.com/shoaib2000857/Final-Project",
+    "language": "Python",
+    "owner": "shoaib2000857",
+    "source": "Personal",
+    "kind": "Original",
+    "year": "2024"
+  },
+  {
+    "name": "Frontend-sundarbans",
+    "fullName": "shoaib2000857/Frontend-sundarbans",
+    "githubUrl": "https://github.com/shoaib2000857/Frontend-sundarbans",
+    "language": "Vue",
+    "owner": "shoaib2000857",
+    "source": "Personal",
+    "kind": "Fork",
+    "year": "2025"
+  },
+  {
+    "name": "green-hackathon",
+    "fullName": "shoaib2000857/green-hackathon",
+    "githubUrl": "https://github.com/shoaib2000857/green-hackathon",
+    "language": "Python",
+    "owner": "shoaib2000857",
+    "source": "Personal",
+    "kind": "Original",
+    "year": "2026"
+  },
+  {
+    "name": "Group-7-DS-and-AI-Lab-Project",
+    "fullName": "shoaib2000857/Group-7-DS-and-AI-Lab-Project",
+    "githubUrl": "https://github.com/shoaib2000857/Group-7-DS-and-AI-Lab-Project",
+    "language": "Jupyter Notebook",
+    "owner": "shoaib2000857",
+    "source": "Personal",
+    "kind": "Original",
+    "year": "2026"
+  },
+  {
+    "name": "GroupG",
+    "fullName": "shoaib2000857/GroupG",
+    "githubUrl": "https://github.com/shoaib2000857/GroupG",
+    "language": "JavaScript",
+    "owner": "shoaib2000857",
+    "source": "Personal",
+    "kind": "Original",
+    "year": "2024"
+  },
+  {
+    "name": "Hacktoberfest-2026-NIAT-KKH",
+    "fullName": "shoaib2000857/Hacktoberfest-2026-NIAT-KKH",
+    "githubUrl": "https://github.com/shoaib2000857/Hacktoberfest-2026-NIAT-KKH",
+    "language": null,
+    "owner": "shoaib2000857",
+    "source": "Personal",
+    "kind": "Fork",
+    "year": "2026"
+  },
+  {
+    "name": "java-describer",
+    "fullName": "shoaib2000857/java-describer",
+    "githubUrl": "https://github.com/shoaib2000857/java-describer",
+    "language": "HTML",
+    "owner": "shoaib2000857",
+    "source": "Personal",
+    "kind": "Original",
+    "year": "2025"
+  },
+  {
+    "name": "jeevagrid",
+    "fullName": "shoaib2000857/jeevagrid",
+    "githubUrl": "https://github.com/shoaib2000857/jeevagrid",
+    "language": null,
+    "owner": "shoaib2000857",
+    "source": "Personal",
+    "kind": "Original",
+    "year": "2026"
+  },
+  {
+    "name": "Kavryn",
+    "fullName": "shoaib2000857/Kavryn",
+    "githubUrl": "https://github.com/shoaib2000857/Kavryn",
+    "language": "Python",
+    "owner": "shoaib2000857",
+    "source": "Personal",
+    "kind": "Original",
+    "year": "2026"
+  },
+  {
+    "name": "lar-workshop",
+    "fullName": "shoaib2000857/lar-workshop",
+    "githubUrl": "https://github.com/shoaib2000857/lar-workshop",
+    "language": null,
+    "owner": "shoaib2000857",
+    "source": "Personal",
+    "kind": "Fork",
+    "year": "2026"
+  },
+  {
+    "name": "Legal-LLM",
+    "fullName": "shoaib2000857/Legal-LLM",
+    "githubUrl": "https://github.com/shoaib2000857/Legal-LLM",
+    "language": "Jupyter Notebook",
+    "owner": "shoaib2000857",
+    "source": "Personal",
+    "kind": "Original",
+    "year": "2025"
+  },
+  {
+    "name": "LetsDoDsaTogether-gssoc",
+    "fullName": "shoaib2000857/LetsDoDsaTogether-gssoc",
+    "githubUrl": "https://github.com/shoaib2000857/LetsDoDsaTogether-gssoc",
+    "language": "JavaScript",
+    "owner": "shoaib2000857",
+    "source": "Personal",
+    "kind": "Fork",
+    "year": "2025"
+  },
+  {
+    "name": "lexiclear-genai-exchange",
+    "fullName": "shoaib2000857/lexiclear-genai-exchange",
+    "githubUrl": "https://github.com/shoaib2000857/lexiclear-genai-exchange",
+    "language": "Python",
+    "owner": "shoaib2000857",
+    "source": "Personal",
+    "kind": "Original",
+    "year": "2025"
+  },
+  {
+    "name": "LLM-Analysis-TDS-Project-2",
+    "fullName": "shoaib2000857/LLM-Analysis-TDS-Project-2",
+    "githubUrl": "https://github.com/shoaib2000857/LLM-Analysis-TDS-Project-2",
+    "language": "Python",
+    "owner": "shoaib2000857",
+    "source": "Personal",
+    "kind": "Original",
+    "year": "2025"
+  },
+  {
+    "name": "llm-lens-hallucination-probes",
+    "fullName": "shoaib2000857/llm-lens-hallucination-probes",
+    "githubUrl": "https://github.com/shoaib2000857/llm-lens-hallucination-probes",
+    "language": "Python",
+    "owner": "shoaib2000857",
+    "source": "Personal",
+    "kind": "Original",
+    "year": "2026"
+  },
+  {
+    "name": "llmpages",
+    "fullName": "shoaib2000857/llmpages",
+    "githubUrl": "https://github.com/shoaib2000857/llmpages",
+    "language": "HTML",
+    "owner": "shoaib2000857",
+    "source": "Personal",
+    "kind": "Original",
+    "year": "2025"
+  },
+  {
+    "name": "Maargdarshak",
+    "fullName": "shoaib2000857/Maargdarshak",
+    "githubUrl": "https://github.com/shoaib2000857/Maargdarshak",
+    "language": "JavaScript",
+    "owner": "shoaib2000857",
+    "source": "Personal",
+    "kind": "Original",
+    "year": "2024"
+  },
+  {
+    "name": "MedPal",
+    "fullName": "shoaib2000857/MedPal",
+    "githubUrl": "https://github.com/shoaib2000857/MedPal",
+    "language": "Vue",
+    "owner": "shoaib2000857",
+    "source": "Personal",
+    "kind": "Original",
+    "year": "2025"
+  },
+  {
+    "name": "MedPal-Emergency-AI-Assistant",
+    "fullName": "shoaib2000857/MedPal-Emergency-AI-Assistant",
+    "githubUrl": "https://github.com/shoaib2000857/MedPal-Emergency-AI-Assistant",
+    "language": "Vue",
+    "owner": "shoaib2000857",
+    "source": "Personal",
+    "kind": "Original",
+    "year": "2025"
+  },
+  {
+    "name": "MiniDoom",
+    "fullName": "shoaib2000857/MiniDoom",
+    "githubUrl": "https://github.com/shoaib2000857/MiniDoom",
+    "language": "TypeScript",
+    "owner": "shoaib2000857",
+    "source": "Personal",
+    "kind": "Original",
+    "year": "2025"
+  },
+  {
+    "name": "NeuroNest",
+    "fullName": "shoaib2000857/NeuroNest",
+    "githubUrl": "https://github.com/shoaib2000857/NeuroNest",
+    "language": "HTML",
+    "owner": "shoaib2000857",
+    "source": "Personal",
+    "kind": "Original",
+    "year": "2025"
+  },
+  {
+    "name": "Nitra-Mitra-gssoc",
+    "fullName": "shoaib2000857/Nitra-Mitra-gssoc",
+    "githubUrl": "https://github.com/shoaib2000857/Nitra-Mitra-gssoc",
+    "language": "HTML",
+    "owner": "shoaib2000857",
+    "source": "Personal",
+    "kind": "Fork",
+    "year": "2025"
+  },
+  {
+    "name": "notesvault-gssoc",
+    "fullName": "shoaib2000857/notesvault-gssoc",
+    "githubUrl": "https://github.com/shoaib2000857/notesvault-gssoc",
+    "language": "HTML",
+    "owner": "shoaib2000857",
+    "source": "Personal",
+    "kind": "Fork",
+    "year": "2025"
+  },
+  {
+    "name": "Opencontribute",
+    "fullName": "shoaib2000857/Opencontribute",
+    "githubUrl": "https://github.com/shoaib2000857/Opencontribute",
+    "language": "TypeScript",
+    "owner": "shoaib2000857",
+    "source": "Personal",
+    "kind": "Original",
+    "year": "2025"
+  },
+  {
+    "name": "openvino.genai",
+    "fullName": "shoaib2000857/openvino.genai",
+    "githubUrl": "https://github.com/shoaib2000857/openvino.genai",
+    "language": null,
+    "owner": "shoaib2000857",
+    "source": "Personal",
+    "kind": "Fork",
+    "year": "2026"
+  },
+  {
+    "name": "paperweave",
+    "fullName": "shoaib2000857/paperweave",
+    "githubUrl": "https://github.com/shoaib2000857/paperweave",
+    "language": "Python",
+    "owner": "shoaib2000857",
+    "source": "Personal",
+    "kind": "Original",
+    "year": "2026"
+  },
+  {
+    "name": "Paytm-AI-Hackathon-Hyderabad-Team-Starfire",
+    "fullName": "shoaib2000857/Paytm-AI-Hackathon-Hyderabad-Team-Starfire",
+    "githubUrl": "https://github.com/shoaib2000857/Paytm-AI-Hackathon-Hyderabad-Team-Starfire",
+    "language": "Dart",
+    "owner": "shoaib2000857",
+    "source": "Personal",
+    "kind": "Original",
+    "year": "2026"
+  },
+  {
+    "name": "Placify-Smarter_Placements-Sharper_Talent-gssoc",
+    "fullName": "shoaib2000857/Placify-Smarter_Placements-Sharper_Talent-gssoc",
+    "githubUrl": "https://github.com/shoaib2000857/Placify-Smarter_Placements-Sharper_Talent-gssoc",
+    "language": "JavaScript",
+    "owner": "shoaib2000857",
+    "source": "Personal",
+    "kind": "Fork",
+    "year": "2025"
+  },
+  {
+    "name": "PromiseTrap",
+    "fullName": "shoaib2000857/PromiseTrap",
+    "githubUrl": "https://github.com/shoaib2000857/PromiseTrap",
+    "language": "Python",
+    "owner": "shoaib2000857",
+    "source": "Personal",
+    "kind": "Original",
+    "year": "2026"
+  },
+  {
+    "name": "pytorch",
+    "fullName": "shoaib2000857/pytorch",
+    "githubUrl": "https://github.com/shoaib2000857/pytorch",
+    "language": null,
+    "owner": "shoaib2000857",
+    "source": "Personal",
+    "kind": "Fork",
+    "year": "2026"
+  },
+  {
+    "name": "PyTorch-Workshop",
+    "fullName": "shoaib2000857/PyTorch-Workshop",
+    "githubUrl": "https://github.com/shoaib2000857/PyTorch-Workshop",
+    "language": "Jupyter Notebook",
+    "owner": "shoaib2000857",
+    "source": "Personal",
+    "kind": "Original",
+    "year": "2025"
+  },
+  {
+    "name": "rakshak-website",
+    "fullName": "shoaib2000857/rakshak-website",
+    "githubUrl": "https://github.com/shoaib2000857/rakshak-website",
+    "language": "TypeScript",
+    "owner": "shoaib2000857",
+    "source": "Personal",
+    "kind": "Original",
+    "year": "2025"
+  },
+  {
+    "name": "ROE",
+    "fullName": "shoaib2000857/ROE",
+    "githubUrl": "https://github.com/shoaib2000857/ROE",
+    "language": "Python",
+    "owner": "shoaib2000857",
+    "source": "Personal",
+    "kind": "Original",
+    "year": "2025"
+  },
+  {
+    "name": "Sarpulse",
+    "fullName": "shoaib2000857/Sarpulse",
+    "githubUrl": "https://github.com/shoaib2000857/Sarpulse",
+    "language": "TypeScript",
+    "owner": "shoaib2000857",
+    "source": "Personal",
+    "kind": "Original",
+    "year": "2026"
+  },
+  {
+    "name": "SeaWatch",
+    "fullName": "shoaib2000857/SeaWatch",
+    "githubUrl": "https://github.com/shoaib2000857/SeaWatch",
+    "language": "Python",
+    "owner": "shoaib2000857",
+    "source": "Personal",
+    "kind": "Original",
+    "year": "2026"
+  },
+  {
+    "name": "sharevolume",
+    "fullName": "shoaib2000857/sharevolume",
+    "githubUrl": "https://github.com/shoaib2000857/sharevolume",
+    "language": "HTML",
+    "owner": "shoaib2000857",
+    "source": "Personal",
+    "kind": "Original",
+    "year": "2025"
+  },
+  {
+    "name": "Shoaib-Portfolio-Site",
+    "fullName": "shoaib2000857/Shoaib-Portfolio-Site",
+    "githubUrl": "https://github.com/shoaib2000857/Shoaib-Portfolio-Site",
+    "language": "TypeScript",
+    "owner": "shoaib2000857",
+    "source": "Personal",
+    "kind": "Original",
+    "year": "2024"
+  },
+  {
+    "name": "shoaib2000857",
+    "fullName": "shoaib2000857/shoaib2000857",
+    "githubUrl": "https://github.com/shoaib2000857/shoaib2000857",
+    "language": null,
+    "owner": "shoaib2000857",
+    "source": "Personal",
+    "kind": "Original",
+    "year": "2024"
+  },
+  {
+    "name": "shoaib2000857.github.io",
+    "fullName": "shoaib2000857/shoaib2000857.github.io",
+    "githubUrl": "https://github.com/shoaib2000857/shoaib2000857.github.io",
+    "language": null,
+    "owner": "shoaib2000857",
+    "source": "Personal",
+    "kind": "Original",
+    "year": "2024"
+  },
+  {
+    "name": "ShramikSevak",
+    "fullName": "shoaib2000857/ShramikSevak",
+    "githubUrl": "https://github.com/shoaib2000857/ShramikSevak",
+    "language": "TypeScript",
+    "owner": "shoaib2000857",
+    "source": "Personal",
+    "kind": "Original",
+    "year": "2026"
+  },
+  {
+    "name": "Smart-Kishi",
+    "fullName": "shoaib2000857/Smart-Kishi",
+    "githubUrl": "https://github.com/shoaib2000857/Smart-Kishi",
+    "language": null,
+    "owner": "shoaib2000857",
+    "source": "Personal",
+    "kind": "Original",
+    "year": "2024"
+  },
+  {
+    "name": "Subway-Surfers-controller",
+    "fullName": "shoaib2000857/Subway-Surfers-controller",
+    "githubUrl": "https://github.com/shoaib2000857/Subway-Surfers-controller",
+    "language": "Python",
+    "owner": "shoaib2000857",
+    "source": "Personal",
+    "kind": "Original",
+    "year": "2026"
+  },
+  {
+    "name": "Sudhanshu-Chaturvedi-Portfolio",
+    "fullName": "shoaib2000857/Sudhanshu-Chaturvedi-Portfolio",
+    "githubUrl": "https://github.com/shoaib2000857/Sudhanshu-Chaturvedi-Portfolio",
+    "language": "TypeScript",
+    "owner": "shoaib2000857",
+    "source": "Personal",
+    "kind": "Original",
+    "year": "2025"
+  },
+  {
+    "name": "Sundarbans-House_Vue",
+    "fullName": "shoaib2000857/Sundarbans-House_Vue",
+    "githubUrl": "https://github.com/shoaib2000857/Sundarbans-House_Vue",
+    "language": "Vue",
+    "owner": "shoaib2000857",
+    "source": "Personal",
+    "kind": "Fork",
+    "year": "2026"
+  },
+  {
+    "name": "TattvaDrishti-AICTE-Internship",
+    "fullName": "shoaib2000857/TattvaDrishti-AICTE-Internship",
+    "githubUrl": "https://github.com/shoaib2000857/TattvaDrishti-AICTE-Internship",
+    "language": "Python",
+    "owner": "shoaib2000857",
+    "source": "Personal",
+    "kind": "Fork",
+    "year": "2026"
+  },
+  {
+    "name": "TDS-Project",
+    "fullName": "shoaib2000857/TDS-Project",
+    "githubUrl": "https://github.com/shoaib2000857/TDS-Project",
+    "language": "Python",
+    "owner": "shoaib2000857",
+    "source": "Personal",
+    "kind": "Original",
+    "year": "2025"
+  },
+  {
+    "name": "TDS-Project1-llm-code-deployment",
+    "fullName": "shoaib2000857/TDS-Project1-llm-code-deployment",
+    "githubUrl": "https://github.com/shoaib2000857/TDS-Project1-llm-code-deployment",
+    "language": "Python",
+    "owner": "shoaib2000857",
+    "source": "Personal",
+    "kind": "Original",
+    "year": "2025"
+  },
+  {
+    "name": "TDS-work",
+    "fullName": "shoaib2000857/TDS-work",
+    "githubUrl": "https://github.com/shoaib2000857/TDS-work",
+    "language": "Python",
+    "owner": "shoaib2000857",
+    "source": "Personal",
+    "kind": "Original",
+    "year": "2025"
+  },
+  {
+    "name": "TeamGChatBot",
+    "fullName": "shoaib2000857/TeamGChatBot",
+    "githubUrl": "https://github.com/shoaib2000857/TeamGChatBot",
+    "language": "JavaScript",
+    "owner": "shoaib2000857",
+    "source": "Personal",
+    "kind": "Original",
+    "year": "2024"
+  },
+  {
+    "name": "tp",
+    "fullName": "shoaib2000857/tp",
+    "githubUrl": "https://github.com/shoaib2000857/tp",
+    "language": "Dockerfile",
+    "owner": "shoaib2000857",
+    "source": "Personal",
+    "kind": "Original",
+    "year": "2026"
+  },
+  {
+    "name": "Weather-API-gssoc",
+    "fullName": "shoaib2000857/Weather-API-gssoc",
+    "githubUrl": "https://github.com/shoaib2000857/Weather-API-gssoc",
+    "language": "JavaScript",
+    "owner": "shoaib2000857",
+    "source": "Personal",
+    "kind": "Fork",
+    "year": "2025"
+  },
+  {
+    "name": "who-kmit",
+    "fullName": "shoaib2000857/who-kmit",
+    "githubUrl": "https://github.com/shoaib2000857/who-kmit",
+    "language": "JavaScript",
+    "owner": "shoaib2000857",
+    "source": "Personal",
+    "kind": "Original",
+    "year": "2025"
+  },
+  {
+    "name": "SE-Res",
+    "fullName": "ShoaibSM7/SE-Res",
+    "githubUrl": "https://github.com/ShoaibSM7/SE-Res",
+    "language": null,
+    "owner": "ShoaibSM7",
+    "source": "Team",
+    "kind": "Original",
+    "year": "2026"
+  },
+  {
+    "name": "Frontend",
+    "fullName": "sunderbansiitmpod/Frontend",
+    "githubUrl": "https://github.com/sunderbansiitmpod/Frontend",
+    "language": "Vue",
+    "owner": "sunderbansiitmpod",
+    "source": "Team",
+    "kind": "Fork",
+    "year": "2024"
+  },
+  {
+    "name": "praklap",
+    "fullName": "tanishqDevx/praklap",
+    "githubUrl": "https://github.com/tanishqDevx/praklap",
+    "language": "Python",
+    "owner": "tanishqDevx",
+    "source": "Team",
+    "kind": "Original",
+    "year": "2025"
+  },
+  {
+    "name": "Aerosense",
+    "fullName": "Team-ASHTOJ/Aerosense",
+    "githubUrl": "https://github.com/Team-ASHTOJ/Aerosense",
+    "language": "JavaScript",
+    "owner": "Team-ASHTOJ",
+    "source": "Team",
+    "kind": "Original",
+    "year": "2025"
+  },
+  {
+    "name": "argo-prototype-1",
+    "fullName": "Team-ASHTOJ/argo-prototype-1",
+    "githubUrl": "https://github.com/Team-ASHTOJ/argo-prototype-1",
+    "language": "Python",
+    "owner": "Team-ASHTOJ",
+    "source": "Team",
+    "kind": "Original",
+    "year": "2025"
+  },
+  {
+    "name": "Maxhealth",
+    "fullName": "Team-ASHTOJ/Maxhealth",
+    "githubUrl": "https://github.com/Team-ASHTOJ/Maxhealth",
+    "language": "Python",
+    "owner": "Team-ASHTOJ",
+    "source": "Team",
+    "kind": "Original",
+    "year": "2025"
+  },
+  {
+    "name": "Niryukti",
+    "fullName": "Team-ASHTOJ/Niryukti",
+    "githubUrl": "https://github.com/Team-ASHTOJ/Niryukti",
+    "language": "Mathematical Programming System",
+    "owner": "Team-ASHTOJ",
+    "source": "Team",
+    "kind": "Original",
+    "year": "2026"
+  },
+  {
+    "name": "sih_bloackchain",
+    "fullName": "Team-ASHTOJ/sih_bloackchain",
+    "githubUrl": "https://github.com/Team-ASHTOJ/sih_bloackchain",
+    "language": "Python",
+    "owner": "Team-ASHTOJ",
+    "source": "Team",
+    "kind": "Original",
+    "year": "2025"
+  },
+  {
+    "name": "SIH-scrape",
+    "fullName": "Team-ASHTOJ/SIH-scrape",
+    "githubUrl": "https://github.com/Team-ASHTOJ/SIH-scrape",
+    "language": "Python",
+    "owner": "Team-ASHTOJ",
+    "source": "Team",
+    "kind": "Original",
+    "year": "2025"
+  },
+  {
+    "name": "TattvaDrishti",
+    "fullName": "Team-ASHTOJ/TattvaDrishti",
+    "githubUrl": "https://github.com/Team-ASHTOJ/TattvaDrishti",
+    "language": "JavaScript",
+    "owner": "Team-ASHTOJ",
+    "source": "Team",
+    "kind": "Original",
+    "year": "2025"
+  },
+  {
+    "name": "Tethys",
+    "fullName": "Team-ASHTOJ/Tethys",
+    "githubUrl": "https://github.com/Team-ASHTOJ/Tethys",
+    "language": "Python",
+    "owner": "Team-ASHTOJ",
+    "source": "Team",
+    "kind": "Original",
+    "year": "2025"
+  },
+  {
+    "name": "rakshak-files",
+    "fullName": "Team-Aston/rakshak-files",
+    "githubUrl": "https://github.com/Team-Aston/rakshak-files",
+    "language": "Python",
+    "owner": "Team-Aston",
+    "source": "Team",
+    "kind": "Original",
+    "year": "2025"
+  },
+  {
+    "name": "RakshakWeb",
+    "fullName": "Team-Aston/RakshakWeb",
+    "githubUrl": "https://github.com/Team-Aston/RakshakWeb",
+    "language": "Python",
+    "owner": "Team-Aston",
+    "source": "Team",
+    "kind": "Original",
+    "year": "2025"
+  },
+  {
+    "name": "frontend-vm",
+    "fullName": "Vigneshrdy/frontend-vm",
+    "githubUrl": "https://github.com/Vigneshrdy/frontend-vm",
+    "language": "TypeScript",
+    "owner": "Vigneshrdy",
+    "source": "Team",
+    "kind": "Original",
+    "year": "2026"
+  },
+  {
+    "name": "rag-vm",
+    "fullName": "Vigneshrdy/rag-vm",
+    "githubUrl": "https://github.com/Vigneshrdy/rag-vm",
+    "language": "Python",
+    "owner": "Vigneshrdy",
+    "source": "Team",
+    "kind": "Original",
+    "year": "2026"
+  },
+  {
+    "name": "linguallinkps2025",
+    "fullName": "zaynul23/linguallinkps2025",
+    "githubUrl": "https://github.com/zaynul23/linguallinkps2025",
+    "language": "TypeScript",
+    "owner": "zaynul23",
+    "source": "Team",
+    "kind": "Original",
+    "year": "2025"
+  }
+]
