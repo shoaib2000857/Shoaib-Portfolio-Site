@@ -16,10 +16,10 @@ export function Publication({
       <div>
         <h3>
           <a href={paper.href}>
-            {paper.title} <span aria-hidden="true">↗</span>
+            {details ? paper.title : paper.shortTitle} <span aria-hidden="true">↗</span>
           </a>
         </h3>
-        {details && <p>{paper.description}</p>}
+        <p>{details ? paper.description : paper.question}</p>
         {details && (
           <dl className="paper-metrics">
             {paper.metrics.map(([value, label]) => (

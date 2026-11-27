@@ -6,6 +6,7 @@ import { projects } from "../data/work";
 import { InteractiveHoverLink } from "./InteractiveHoverLink";
 import { ObjectiveField } from "./ObjectiveField";
 import { Publication } from "./Publication";
+import { RadarComparison } from "./RadarComparison";
 import { Stack, WorkCard } from "./WorkCard";
 
 export function Home() {
@@ -23,6 +24,7 @@ export function Home() {
             <br />
             <em>Salehmohamed.</em>
           </h1>
+          <p className="hero-role">{identity.role}</p>
           <p className="hero-intro">
             I study how language models get things wrong. I also build software, from a sparse
             optimization engine to a rover I took into the field.
@@ -96,16 +98,7 @@ export function Home() {
           <ObjectiveField />
         </article>
         <article className="radar-spread" data-reveal>
-          <figure>
-            <Image
-              src="/images/majuli-radar.webp"
-              alt="Radar backscatter showing braided channels of the Brahmaputra near Majuli."
-              width={960}
-              height={724}
-              unoptimized
-            />
-            <figcaption>Brahmaputra–Majuli · NISAR HH · 14 October 2026</figcaption>
-          </figure>
+          <RadarComparison />
           <div>
             <p className="eyebrow">Earth observation</p>
             <h3>SARPulse</h3>

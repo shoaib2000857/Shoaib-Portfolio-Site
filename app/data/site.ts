@@ -115,6 +115,9 @@ export const supportingWork = [
 export const papers = [
   {
     number: "2604.06277",
+    shortTitle: "Detecting hallucinations from inside a model",
+    question:
+      "Can a lightweight probe read signs of an unreliable answer directly from a transformer’s hidden states?",
     date: "April 2026",
     title:
       "Weakly Supervised Distillation of Hallucination Signals into Transformer Representations",
@@ -129,6 +132,9 @@ export const papers = [
   },
   {
     number: "2606.07528",
+    shortTitle: "BEACON",
+    question:
+      "What can repeated answers reveal about reliability when a model’s internal representations are unavailable?",
     date: "June 2026",
     title: "BEACON: Behavioral Entropy Aggregation for Cross-Model Hallucination Detection",
     description:

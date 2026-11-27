@@ -25,10 +25,10 @@ The project catalogue is at `/projects`, with case studies at `/projects/[slug]`
 
 ## Visual sources and components
 
-The default appearance uses charcoal, muted amber, and archival lunar photography. Source Serif 4 and Geist are self-hosted via Fontsource. The alternate appearance uses warm white surfaces. Motion respects the visitor’s reduced-motion preference.
+The default appearance uses charcoal, dusty rose, and archival lunar photography. Instrument Serif sets the name and section titles. Geist Sans sets project titles and reading text. Geist Mono sets dates and figure captions. All three fonts are self-hosted, and motion respects the visitor’s reduced-motion preference. [Instrument Serif](https://github.com/Instrument/instrument-serif) · [Geist](https://vercel.com/font)
 
 - The homepage photograph is William Anders’ _Earthrise_, Apollo 8, December 1968. [NASA Image and Video Library](https://images.nasa.gov/details/as08-14-2383)
-- The SARPulse panel uses the project’s HH backscatter layer from the Brahmaputra–Majuli investigation, acquired on October 14, 2026. The Niryukti canvas is an illustrative surface. [SARPulse](https://github.com/shoaib2000857/Sarpulse)
+- The SARPulse comparison uses HH backscatter layers from the Brahmaputra–Majuli investigation, acquired on July 22 and October 14, 2026. The Niryukti canvas is an illustrative surface. [SARPulse](https://github.com/shoaib2000857/Sarpulse)
 - The primary work link adapts Magic UI’s MIT-licensed Interactive Hover Button by Dillion Verma, with credit to Aayush Bharti. The project includes the upstream license in `licenses/magic-ui.txt`. [21st.dev listing](https://preview.21st.dev/%40dillionverma/components/interactive-hover-button) · [Upstream component](https://magicui.design/docs/components/interactive-hover-button)
 - The main navigation and catalogue filters use Radix primitives. Icons come from Lucide. [Radix UI](https://www.radix-ui.com/primitives) · [Lucide](https://lucide.dev)
 

@@ -99,7 +99,7 @@ function paint(
     [-0.26, 0.22],
     [0.1, 0.36],
   ] as const;
-  ctx.strokeStyle = "#ffc38f";
+  ctx.strokeStyle = "#e2a3c4";
   ctx.lineWidth = 1.55;
   ctx.beginPath();
   const nodes = path.map(([x, y]) => project(x, y));
@@ -115,7 +115,7 @@ function paint(
   nodes.slice(0, Math.floor(progress) + 1).forEach(([px, py], index) => {
     ctx.beginPath();
     ctx.arc(px, py, index === nodes.length - 1 ? 4.3 : 2.5, 0, Math.PI * 2);
-    ctx.fillStyle = "#ffd8ac";
+    ctx.fillStyle = "#f6d3e4";
     ctx.fill();
   });
 }
