@@ -10,107 +10,10 @@ export const identity = {
   leetcode: "https://leetcode.com/u/Shoaib_SSM/",
 };
 
-export const proofPoints = [
-  {
-    value: "3",
-    label: "arXiv preprints",
-    detail: "White-box and black-box LLM reliability",
-    href: "https://arxiv.org/abs/2604.06277",
-  },
-  {
-    value: "SIH ’25",
-    label: "National winner",
-    detail: "TattvaDrishti · AICTE Cyber Security Cell",
-    href: "https://github.com/Team-ASHTOJ/TattvaDrishti",
-  },
-  {
-    value: "Patent",
-    label: "Application published",
-    detail: "Rakshak · 202541112724 A",
-    href: "https://rakshak.shoaibssm.me",
-  },
-];
-
-export const featuredWork = [
-  {
-    index: "01",
-    title: "Reliable language models",
-    subtitle: "Research · LLM Lens",
-    description:
-      "I study whether hallucination signals can be read from transformer hidden states—and what a system should do when those signals say an answer is unreliable.",
-    outcome:
-      "Three arXiv preprints spanning internal representation probes and black-box behavioral detection.",
-    flow: ["Prompt", "Hidden states", "Probe", "Reliability signal"],
-    tags: ["PyTorch", "Transformers", "Evaluation", "Calibration"],
-    primaryHref: "https://arxiv.org/abs/2604.06277",
-    primaryLabel: "Read the paper",
-    secondaryHref: "#research",
-    secondaryLabel: "Research notes",
-    kind: "research",
-  },
-  {
-    index: "02",
-    title: "Rakshak",
-    subtitle: "Autonomous surveillance rover",
-    description:
-      "A hybrid edge–cloud rover that combines LiDAR, depth sensing, GPS, computer vision, autonomous navigation, and human takeover for perimeter monitoring.",
-    outcome:
-      "I led Team Aston through field trials, where the rover completed 97% of waypoints. We won first prize at Prakalp 2025, presented at IEEE ICESAIA 2026 and published Indian patent application 202541112724 A.",
-    flow: ["Sense", "Perceive", "Navigate", "Supervise"],
-    tags: ["Jetson Nano", "Pixhawk", "LiDAR", "OpenCV", "WebSockets"],
-    primaryHref: "https://rakshak.shoaibssm.me",
-    primaryLabel: "View project",
-    secondaryHref: "https://github.com/shoaib2000857/rakshak-website",
-    secondaryLabel: "Interface repo",
-    kind: "robotics",
-  },
-  {
-    index: "03",
-    title: "TattvaDrishti",
-    subtitle: "Cyber threat-intelligence platform",
-    description:
-      "An analyst-facing system for detecting AI-generated misinformation, mapping coordinated narratives, explaining risk, and preserving an auditable decision trail.",
-    outcome:
-      "Our team, ASHTOJ, won Smart India Hackathon 2025. I’m continuing the work with the AICTE Cyber Security Cell, focusing on how analysts check a source and follow the evidence behind a flag.",
-    flow: ["Ingest", "Detect", "Correlate", "Explain"],
-    tags: ["FastAPI", "Next.js", "PyTorch", "SSE", "Graph intelligence"],
-    primaryHref: "https://github.com/Team-ASHTOJ/TattvaDrishti",
-    primaryLabel: "View repository",
-    secondaryHref: null,
-    secondaryLabel: null,
-    kind: "intelligence",
-  },
-] as const;
-
-export const supportingWork = [
-  {
-    title: "Carbon Passport AI",
-    label: "Logistics intelligence",
-    description:
-      "Multimodal route optimization across road, rail, sea, and air with emissions forecasting, uncertainty ranges, explainable trade-offs, and shipment-level audit trails.",
-    stack: ["FastAPI", "Next.js", "Graph data", "Ollama"],
-    href: "https://github.com/shoaib2000857/green-hackathon",
-    liveHref: "https://green-hackathon.vercel.app",
-  },
-  {
-    title: "AstraOS",
-    label: "Local-first AI workspace",
-    description:
-      "A privacy-first desktop workspace with persistent memory, grounded document Q&A, streaming chat, local models, and a Qdrant-backed retrieval layer.",
-    stack: ["Tauri", "React", "FastAPI", "Qdrant", "Ollama"],
-    href: "https://github.com/shoaib2000857/AstraOS",
-    liveHref: null,
-  },
-  {
-    title: "SeaWatch",
-    label: "Maritime awareness MVP",
-    description:
-      "AIS and simulated SAR fusion for anomaly detection and dark-vessel correlation, with the limits of synthetic data documented as part of the design.",
-    stack: ["Python", "FastAPI", "Isolation Forest", "Leaflet"],
-    href: "https://github.com/shoaib2000857/SeaWatch",
-    liveHref: null,
-  },
-] as const;
+export const aicteInternship = {
+  label: "AICTE internship repo",
+  href: "https://github.com/shoaib2000857/TattvaDrishti-AICTE-Internship",
+} as const;
 
 export const papers = [
   {
@@ -179,7 +82,8 @@ export const experience = [
     role: "Cyber Security Intern",
     org: "AICTE Cyber Security Cell",
     description:
-      "I’m extending TattvaDrishti so analysts can trace where a claim started and see which accounts amplified it.",
+      "I’m working with the team to extend TattvaDrishti beyond our SIH prototype. Analysts can now upload message archives, trace paraphrases across platforms and ask questions about the evidence in a case.",
+    link: aicteInternship,
   },
   {
     period: "Sep 2025 — now",

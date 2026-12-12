@@ -65,10 +65,10 @@ export default function ProjectPage({ params }: Props) {
           <h2>Outcome</h2>
           <p>{project.result}</p>
         </section>
-        {project.designNote && (
+        {project.note && (
           <section data-reveal>
-            <h2>Design notes</h2>
-            <p>{project.designNote}</p>
+            <h2>{project.note.title}</h2>
+            <p>{project.note.body}</p>
           </section>
         )}
       </div>

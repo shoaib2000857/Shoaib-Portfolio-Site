@@ -902,6 +902,9 @@ body:has(dialog[open]) {
   margin-top: 10px;
   max-width: 48em;
 }
+.publication p + .text-link {
+  margin-top: 12px;
+}
 .paper-metrics {
   gap: 18px 36px;
   margin-top: 26px;

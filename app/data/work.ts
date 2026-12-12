@@ -1,4 +1,4 @@
-import { featuredWork, supportingWork } from "./site";
+import { aicteInternship } from "./site";
 
 export type Work = {
   slug: string;
@@ -11,25 +11,29 @@ export type Work = {
   result: string;
   links: { label: string; href: string }[];
   privateSource?: boolean;
-  designNote?: string;
+  note?: { title: string; body: string };
 };
 
 export const projects: Work[] = [
   {
     slug: "niryukti",
-    designNote:
-      "A small dense linear program and a large sparse model put different pressures on the machine. Niryukti considers the structure of the model and available device memory when selecting a supported backend. The prototype tests numerical correctness on representative problems. Large-scale mixed-integer performance and broader validation are still open engineering questions.",
     name: "Niryukti",
     category: "Numerical optimization",
     area: "Systems",
-    summary: "An independent sparse optimization engine built in C++20 for CPU and GPU execution.",
-    stack: ["C++20", "CUDA", "Python", "OpenMP"],
+    summary:
+      "A sparse optimization engine I wrote in C++20 to solve linear, quadratic and mixed-integer problems on CPUs and GPUs.",
+    stack: ["C++20", "CUDA", "OpenMP", "cuSPARSE", "Python"],
     approach:
-      "The engine uses sparse representations, configurable execution backends, and numerical instrumentation to make it possible to study where different solver strategies spend their time.",
+      "I implemented the solver core from scratch, including simplex, primal-dual methods and branch-and-bound. The engine uses the model’s structure and available memory to choose a solver and decide when to use CUDA.",
     result:
-      "The core handles linear and convex quadratic problems, including mixed-integer variants. I ran 108 comparisons with HiGHS and SCIP, recording verification results and failures alongside timings for CPU and CUDA configurations.",
-    links: [],
-    privateSource: true,
+      "I benchmarked Niryukti’s CPU, CUDA and automatic modes against HiGHS across 108 runs on nine models. All six continuous models passed independent optimality checks in every configuration. For the three integer models, I verified that Niryukti’s solutions satisfied the constraints.",
+    links: [
+      { label: "Source code", href: "https://github.com/Team-ASHTOJ/Niryukti" },
+      {
+        label: "Benchmark report",
+        href: "https://github.com/Team-ASHTOJ/Niryukti/blob/main/docs/release_0_2_1_campaign.md",
+      },
+    ],
   },
   {
     slug: "tattvadrishti",
@@ -37,12 +41,20 @@ export const projects: Work[] = [
     category: "Cyber threat intelligence",
     area: "Applied AI",
     summary:
-      "An analyst workspace for tracing AI-generated misinformation and coordinated narratives.",
-    stack: featuredWork[2].tags,
+      "A tool for tracing how misinformation spreads across platforms, even when people rephrase a claim.",
+    stack: ["Python", "FastAPI", "Next.js", "PyTorch", "Ollama"],
     approach:
-      "The platform brings classification, source verification, graph-based correlation, and explainable risk assessment into one analyst workflow. Findings retain provenance so reviewers can trace them back to the underlying evidence.",
-    result: featuredWork[2].outcome,
-    links: [{ label: "Public repository", href: featuredWork[2].primaryHref }],
+      "We combined AI text detection with writing patterns, message context and account activity. The dashboard shows which signals triggered a flag and connects related messages so analysts can inspect the evidence.",
+    result:
+      "Our team, ASHTOJ, won Smart India Hackathon 2025 with the original prototype. We continued the project with the AICTE Cyber Security Cell.",
+    note: {
+      title: "AICTE internship",
+      body: "We added batch uploads, a timeline of matching posts and an assistant that answers from the selected case. In our demo, analysts can follow two stories across Telegram, WhatsApp, Reddit and X. The timeline marks the earliest post in the archive, which may differ from the original source.",
+    },
+    links: [
+      { label: "SIH 2025 repo", href: "https://github.com/Team-ASHTOJ/TattvaDrishti" },
+      aicteInternship,
+    ],
   },
   {
     slug: "terrawatch",
@@ -50,49 +62,56 @@ export const projects: Work[] = [
     category: "Multimodal satellite analysis",
     area: "Applied AI",
     summary:
-      "A research system that describes what changed between two satellite images and grounds the description in visual evidence.",
-    stack: ["PyTorch", "CLIP", "Mamba", "Qwen-VL"],
+      "A satellite image comparison tool that checks its own captions against the pixels that changed.",
+    stack: ["PyTorch", "CLIP", "Triton", "Qwen3-VL"],
     approach:
-      "The pipeline combines co-registered images, pixel-level change segmentation for buildings and roads, natural-language captions, multimodal verification, and human review.",
+      "Our IIT Madras team trained a detector to mark changes to roads and buildings. TerraWatch checks each caption against those masks and sends ambiguous claims to a vision-language model for a second look.",
     result:
-      "Co-developed for the IIT Madras Data Science and AI Lab. The project brings change detection and evidence review into the same workflow.",
+      "The detector scored 86.83% binary F1 on the LEVIR-MCI test set. In a separate audit of 185 claims, the mask checks reduced calls to the vision-language model by 90.27%.",
     links: [
       {
-        label: "Public repository",
+        label: "Project repository",
         href: "https://github.com/shoaib2000857/Group-7-DS-and-AI-Lab-Project",
       },
     ],
   },
   {
     slug: "cerynthos",
-    designNote:
-      "The command-line client talks to a long-running daemon through a versioned protocol. That boundary matters because a client can ask for a workload change while the daemon retains responsibility for its lifecycle. The first implementation concentrates on the control plane, with scheduling and resource sharing as the larger research direction.",
     name: "CerynthOS",
     category: "Operating systems",
     area: "Systems",
     summary:
-      "A Linux systems project exploring how to schedule, isolate, and supervise AI agent workloads.",
-    stack: ["Rust", "Tokio", "Linux", "systemd"],
+      "A Linux runtime that gives AI agents isolated workspaces, persistent sessions and shared access to GPU inference.",
+    stack: ["Rust", "Tokio", "Linux", "systemd", "sched_ext"],
     approach:
-      "A modular Rust control plane uses a daemon, a command-line interface, and versioned Unix-domain socket IPC. Execution, scheduling, isolation, and telemetry are modeled as separate responsibilities.",
+      "A Rust daemon manages each session independently of the command-line client. Agents work in separate Git worktrees, and the daemon keeps a record of their operations so a session can resume after a disconnect.",
     result:
-      "I tested the experimental runtime across 100 synthetic session cycles. The 95th percentile for lifecycle latency was about 148 ms under that workload. The runtime also supports isolated Git worktrees, session recovery and shared inference.",
-    privateSource: true,
-    links: [],
+      "The workspace passed 228 automated tests. Across 100 synthetic session and archive cycles after warmup, the 95th percentile for lifecycle latency was 148 ms.",
+    links: [
+      { label: "Source code", href: "https://github.com/CerynthOS/CerynthOS" },
+      {
+        label: "Runtime tests",
+        href: "https://github.com/CerynthOS/CerynthOS/blob/main/docs/integration/2026-11-11-person3-runtime.md",
+      },
+    ],
   },
   {
     slug: "rakshak",
     name: "Rakshak",
     category: "Autonomous robotics",
     area: "Robotics",
-    summary: featuredWork[1].description,
-    stack: featuredWork[1].tags,
+    summary:
+      "I led Team Aston in building an autonomous rover, from integrating its sensors to testing navigation outdoors.",
+    stack: ["Jetson Nano", "Pixhawk", "LiDAR", "OpenCV", "WebSockets"],
     approach:
-      "LiDAR, depth sensing, and computer vision support navigation on the rover. A remote interface gives an operator visibility and a way to take control during field operation.",
-    result: featuredWork[1].outcome,
+      "We split navigation between two onboard computers. A Pixhawk followed the waypoint route while a Jetson Nano processed sensor data and camera feeds. A remote dashboard let an operator watch the run and take control.",
+    result:
+      "Rakshak completed 97% of waypoints in field trials and won first prize at Prakalp 2025. We presented the work at IEEE ICESAIA 2026. I’m a co-inventor on published Indian patent application 202541112724 A.",
     links: [
-      { label: "Project website", href: featuredWork[1].primaryHref },
-      { label: "Interface repository", href: featuredWork[1].secondaryHref },
+      { label: "Project website", href: "https://rakshak.shoaibssm.me" },
+      { label: "Rover code", href: "https://github.com/Team-Aston/rakshak-files" },
+      { label: "Video dashboard", href: "https://github.com/Team-Aston/RakshakWeb" },
+      { label: "Website code", href: "https://github.com/shoaib2000857/rakshak-website" },
     ],
   },
   {
@@ -101,35 +120,38 @@ export const projects: Work[] = [
     category: "Agentic commerce",
     area: "Applied AI",
     summary:
-      "A multilingual commerce prototype that connects customers asking for a service with nearby merchants.",
+      "A multilingual shopping prototype that turns a spoken request into competing offers from nearby merchants.",
     stack: ["Flutter", "Next.js", "FastAPI", "Sarvam AI"],
     approach:
-      "The system turns a spoken or typed request into structured intent, routes it to eligible merchants, and matches merchant responses back to the customer. A staging payment flow reconciles callbacks before recording an order as paid.",
-    result: "Winner of the Hyderabad edition of Paytm’s 2026 Build for India AI Hackathon.",
+      "A customer can ask for an eggless cake under ₹800 by tomorrow evening. The system extracts the budget and deadline, filters eligible shops and streams their replies back to the customer. The demo includes simulated UPI and split payments.",
+    result:
+      "Team StarFire won Paytm’s 2026 Build for India AI Hackathon in Hyderabad. In all 30 synthetic test cases, the fallback parser and ranking system placed a relevant merchant in the top three.",
     links: [
       {
         label: "Team repository",
         href: "https://github.com/shoaib2000857/Paytm-AI-Hackathon-Hyderabad-Team-Starfire",
+      },
+      {
+        label: "Evaluation",
+        href: "https://github.com/shoaib2000857/Paytm-AI-Hackathon-Hyderabad-Team-Starfire/blob/main/docs/hackathon-build/EVALUATION.md",
       },
     ],
   },
   {
     slug: "sarpulse",
     name: "SARPulse",
-    category: "Radar earth observation",
+    category: "Radar Earth observation",
     area: "Applied AI",
     summary:
-      "A map-based investigation of water changes in Assam and the Netherlands using repeat NISAR radar observations.",
-    stack: ["Python", "GDAL", "Rasterio", "FastAPI"],
+      "An interactive map for exploring possible changes in surface water using NASA–ISRO radar observations.",
+    stack: ["Python", "GDAL", "Rasterio", "FastAPI", "Docker"],
     approach:
-      "Team StarFire’s NASA Space Apps project compares paired radar acquisitions and presents the processed layers with the dates and source records behind each investigation.",
+      "For NASA Space Apps, Team StarFire compared pairs of NISAR images over Majuli in Assam and the Biesbosch wetlands in the Netherlands. I connected the data pipeline to the app and packaged both investigations in Docker so others can explore them without downloading the raw scenes.",
     result:
-      "Two study sites are available in the application. The change maps identify candidates for investigation, with ambiguous pixels represented separately.",
+      "Visitors can inspect the radar measurements and dates behind each highlighted area. A comparison with optical imagery in the Netherlands revealed false positives, so we label these areas as possible water changes.",
     links: [
-      {
-        label: "Public repository",
-        href: "https://github.com/shoaib2000857/Sarpulse",
-      },
+      { label: "Explore the map", href: "https://sarpulse.adoredrose256.chatgpt.site" },
+      { label: "Team repository", href: "https://github.com/shoaib2000857/Sarpulse" },
     ],
   },
   {
@@ -138,50 +160,40 @@ export const projects: Work[] = [
     category: "Agent execution",
     area: "Systems",
     summary:
-      "An experimental runtime that records what an AI agent proposed, what it was allowed to do, and what actually happened.",
+      "A Python toolkit for checking the outcome of an AI agent’s actions before committing a change.",
     stack: ["Python", "Docker", "SQLite"],
     approach:
-      "Proposals, permissions, execution, and verification are separate steps. A bounded capability describes the allowed operation, and a receipt connects the action to its evidence.",
+      "I separated the agent’s proposal from the decision to allow it. An independent check compares the resulting state with the requested outcome. A receipt ties the proposal, permission and evidence together.",
     result:
-      "The public toolkit lets developers inspect these decisions and verification results for individual transactions.",
-    links: [
-      {
-        label: "Public repository",
-        href: "https://github.com/shoaib2000857/Kavryn",
-      },
-    ],
+      "The SDK demo lets developers run the same simulated transaction twice, once with a successful check and once with a forced failure, then compare the commit and rollback receipts.",
+    links: [{ label: "Source code", href: "https://github.com/shoaib2000857/Kavryn" }],
   },
   {
     slug: "repairbank",
-    designNote:
-      "A successful repair on a familiar example can hide damage elsewhere. The research therefore treats specialist acquisition, adapter selection, and retention as separate questions. Independent-source generalization and sequential adaptation are ongoing work.",
     name: "RepairBank",
     category: "Model adaptation",
     area: "Applied AI",
     summary:
-      "An ongoing study of whether a language model can learn from a specific failure without losing capabilities it already has.",
+      "Can a language model learn from a specific mistake without losing skills it already has?",
     stack: ["PyTorch", "LoRA", "PEFT"],
     approach:
-      "The work separates gathering evidence of a failure from training a specialist adapter to address it. A routing step chooses when to use that specialist.",
+      "I kept the base model frozen and trained small specialist adapters. A router chooses whether to use a specialist for each request. I counted newly introduced errors alongside the answers it fixed.",
     result:
-      "Evaluation looks at two questions together. Does the targeted behavior improve, and how does the adapted system perform on examples outside that task?",
+      "On 192 generated Python API requests, routing improved Qwen3-1.7B from 114 to 176 correct answers. In a separate evaluation on Qwen3-14B, no adapter qualified and performance stayed at baseline.",
     privateSource: true,
     links: [],
   },
   {
     slug: "detector-portability",
-    designNote:
-      "The practical question is whether a team can keep a detector after replacing or adapting the language model underneath it. Separating same-family transfer, cross-family transfer, and dataset shift helps distinguish a change in the representation from a change in the questions being asked.",
     name: "Hallucination detector portability",
     category: "LLM reliability",
     area: "Applied AI",
-    summary:
-      "An ongoing investigation into what happens to a hallucination detector when the model or question distribution changes.",
-    stack: ["PyTorch", "Transformers", "Evaluation"],
+    summary: "Can a detector still flag unsupported answers after a language model changes?",
+    stack: ["PyTorch", "Transformers", "LoRA"],
     approach:
-      "A probe reads internal representations from a language model. The study separates changes in dataset from changes in model family and parameter updates so those effects can be evaluated independently.",
+      "At LLM Lens we trained small classifiers on the hidden states of Qwen3-8B and Ministral-3-8B. We tested changes to the questions, the model and its fine-tuned weights separately.",
     result:
-      "The evaluation examines discrimination and calibration, including comparisons with blinded human judgments. Model transfer and adaptation remain active research questions.",
+      "We evaluated the detectors across five question-answering datasets and compared them with 480 blinded human references. We released the code, configurations and predictions so others can check the comparisons.",
     links: [
       {
         label: "Research artifacts",
@@ -195,27 +207,31 @@ export const projects: Work[] = [
     category: "Spaceflight simulation",
     area: "Systems",
     summary:
-      "A prototype for finding close approaches between objects in low Earth orbit and comparing possible avoidance maneuvers.",
-    stack: ["Python", "React", "TypeScript"],
+      "A 3D simulator that finds close approaches in low Earth orbit and checks whether an avoidance maneuver creates a new risk.",
+    stack: ["Python", "React", "TypeScript", "SGP4"],
     approach:
-      "The simulation estimates where each object will be, narrows the search to nearby pairs and refines the time of closest approach. A 3D globe puts these encounters in context.",
+      "Orbital narrows the search to nearby objects, estimates collision probability and tests a small change in velocity. It then checks the revised orbit against the entire catalog.",
     result:
-      "The prototype uses a synthetic catalog to explore how a small change in velocity affects collision probability. It’s an experiment in orbital mechanics, with no operational flight validation.",
-    links: [{ label: "Public repository", href: "https://github.com/shoaib2000857/orbital" }],
+      "In a six-hour simulation, the screening step covered 3,927 objects in 19.4 seconds on one CPU core. A separate test found all 202 close approaches in a brute-force reference run with no extra detections.",
+    links: [
+      { label: "Source code", href: "https://github.com/shoaib2000857/orbital" },
+      {
+        label: "Benchmark data",
+        href: "https://github.com/shoaib2000857/orbital/blob/main/results/bench.json",
+      },
+    ],
   },
   {
     slug: "caflow",
-    designNote:
-      "The two sides of a consultation have different jobs. A client needs to discover a suitable practice and choose a time. A professional needs to decide which services to offer and which hours to open. CAFlow connects those decisions through the appointment request so the public directory reflects the professional’s availability.",
     name: "CAFlow",
     category: "Professional services",
     area: "Systems",
-    summary: "A consultation directory and appointment desk for chartered accountants in India.",
-    stack: ["React", "Vite", "Base UI"],
+    summary: "A directory and booking system for chartered accountants and their clients in India.",
+    stack: ["React", "Express", "PostgreSQL", "TypeORM"],
     approach:
-      "Clients browse professionals by city and practice area and request an available consultation slot. The professional side manages the profile, offered services, and appointment availability.",
+      "Clients search by city and specialty, then request an appointment. PostgreSQL rejects overlapping availability and locks a slot while a booking is in progress.",
     result:
-      "Built for the IIT Madras Application Development Lab. The demonstration uses synthetic records to show the client and professional workflows.",
+      "The IIT Madras lab demo uses synthetic records to show both sides of a booking, including how the system prevents two clients from reserving the same slot.",
     privateSource: true,
     links: [],
   },
@@ -225,18 +241,13 @@ export const projects: Work[] = [
     category: "Scientific question answering",
     area: "Applied AI",
     summary:
-      "A comparison of three ways to answer questions over the same collection of scientific papers.",
+      "A benchmark for testing when a knowledge graph improves answers to questions about scientific papers.",
     stack: ["GraphRAG", "TigerGraph", "BERTScore"],
     approach:
-      "One question runs through an LLM-only baseline, ordinary retrieval-augmented generation, and graph-based retrieval. Keeping the corpus and question fixed makes the results easier to interpret.",
+      "PaperWeave asks the same question three ways. The model answers on its own, with retrieved passages, and with context from a graph built from the same papers.",
     result:
-      "The comparison records latency and cost alongside answer-quality assessments from BERTScore and a model judge.",
-    links: [
-      {
-        label: "Public repository",
-        href: "https://github.com/shoaib2000857/paperweave",
-      },
-    ],
+      "A side-by-side view pairs each answer with its latency, cost, BERTScore and model-judge assessment so researchers can see what the extra retrieval step buys them.",
+    links: [{ label: "Source code", href: "https://github.com/shoaib2000857/paperweave" }],
   },
   {
     slug: "promisetrap",
@@ -244,41 +255,57 @@ export const projects: Work[] = [
     category: "Document evidence",
     area: "Applied AI",
     summary:
-      "A document-review workspace for comparing promises in advertising, forms, and offer letters against their source text.",
+      "A document comparison tool that flags changes between an advertised promise and the terms in an offer letter.",
     stack: ["Gemma 4", "Python", "PromiseGraph"],
     approach:
-      "A multimodal model extracts structured claims. PromiseGraph normalizes them and connects comparisons back to quotations in the original documents.",
+      "Gemma 4 extracts claims from documents and images. PromiseGraph compares the terms, checks quotations against the originals and records where each claim came from.",
     result:
-      "Evidence views let a reviewer inspect mismatches side by side and trace a finding to the document that supports it.",
+      "Reviewers can inspect the conflicting passages side by side, draft a clarification request and export the supporting evidence.",
+    links: [{ label: "Source code", href: "https://github.com/shoaib2000857/PromiseTrap" }],
+  },
+  {
+    slug: "carbon-passport-ai",
+    name: "Carbon Passport AI",
+    category: "Logistics intelligence",
+    area: "Applied AI",
+    summary:
+      "A freight planner that compares the emissions, price and delivery time of different routes.",
+    stack: ["FastAPI", "Next.js", "Ollama"],
+    approach:
+      "The planner searches a network of road, rail, sea and air links. Changing the priority from cost to carbon or speed reveals which legs of the journey change.",
+    result:
+      "Each shipment gets a carbon passport with the route, emissions estimate and an audit trail that makes later changes detectable.",
     links: [
-      {
-        label: "Public repository",
-        href: "https://github.com/shoaib2000857/PromiseTrap",
-      },
+      { label: "Live demo", href: "https://green-hackathon.vercel.app" },
+      { label: "Source code", href: "https://github.com/shoaib2000857/green-hackathon" },
     ],
   },
-  ...supportingWork.map(
-    (project, index): Work => ({
-      slug: ["carbon-passport-ai", "astraos", "seawatch"][index],
-      name: project.title,
-      category: project.label,
-      area: project.title === "AstraOS" ? "Systems" : "Applied AI",
-      summary: project.description,
-      stack: project.stack,
-      approach: [
-        "The system compares alternative routes and presents emission estimates and uncertainty alongside the itinerary.",
-        "The desktop client connects streaming chat with document retrieval and local model execution.",
-        "The prototype combines AIS tracks with simulated radar observations to explore anomaly detection.",
-      ][index],
-      result: [
-        "The public demo shows how a shipment’s route, emissions, and supporting evidence can be reviewed together.",
-        "The workspace brings document Q&A and persistent memory into a local-first application.",
-        "The MVP documents the limits of simulated observations alongside its correlation results.",
-      ][index],
-      links: [
-        { label: "Public repository", href: project.href },
-        ...(project.liveHref ? [{ label: "Live demo", href: project.liveHref }] : []),
-      ],
-    })
-  ),
+  {
+    slug: "astraos",
+    name: "AstraOS",
+    category: "Local AI workspace",
+    area: "Systems",
+    summary:
+      "A desktop prototype for chatting with local models and asking questions about personal files.",
+    stack: ["Tauri", "React", "FastAPI", "Qdrant", "Ollama"],
+    approach:
+      "A Tauri desktop app connects to a local FastAPI service. SQLite stores structured records, Qdrant searches for relevant text and Ollama runs the model.",
+    result:
+      "The prototype brings streaming chat, saved memories and document search into one workspace that can run on the user’s own machine.",
+    links: [{ label: "Source code", href: "https://github.com/shoaib2000857/AstraOS" }],
+  },
+  {
+    slug: "seawatch",
+    name: "SeaWatch",
+    category: "Maritime data analysis",
+    area: "Applied AI",
+    summary:
+      "A simulation that compares synthetic vessel broadcasts with simulated radar observations.",
+    stack: ["Python", "FastAPI", "Isolation Forest", "Leaflet"],
+    approach:
+      "SeaWatch looks for gaps and implausible speed changes in vessel tracks. It matches observations by time and distance, then maps radar detections without a corresponding broadcast.",
+    result:
+      "The synthetic dataset includes the expected vessel positions, so reviewers can inspect individual alerts and measure where the matching algorithm makes mistakes.",
+    links: [{ label: "Source code", href: "https://github.com/shoaib2000857/SeaWatch" }],
+  },
 ];

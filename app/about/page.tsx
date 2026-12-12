@@ -16,13 +16,10 @@ export default function AboutPage() {
         <p className="eyebrow">About · {identity.location}</p>
         <h1>{identity.name}</h1>
         <p>
-          I study computer science at KMIT and data science at IIT Madras. At LLM Lens, I research
-          what happens inside a language model when it gets an answer wrong. I also build systems
-          like{" "}
-          <Link className="accent" href="/projects/cerynthos">
-            CerynthOS
-          </Link>
-          , a Linux runtime for AI agents.
+          I installed Windows XP on my own at eight. The part I remember best is the pile of
+          software CDs I had to work through afterwards. By sixth grade I was writing code. These
+          days I run Arch Linux, study computer science at KMIT and data science at IIT Madras, and
+          research what happens inside a language model when it gets an answer wrong.
         </p>
         <a download href={identity.resume} className="button button-outline">
           Download résumé <span aria-hidden="true">↗</span>
@@ -42,6 +39,11 @@ export default function AboutPage() {
               <div>
                 <h3>{entry.role}</h3>
                 <p>{entry.description}</p>
+                {"link" in entry && (
+                  <a href={entry.link.href} className="text-link">
+                    {entry.link.label} <span aria-hidden="true">↗</span>
+                  </a>
+                )}
               </div>
             </article>
           ))}
