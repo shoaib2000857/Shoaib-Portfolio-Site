@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Pixel } from "../components/Pixel";
 import Link from "next/link";
 import { ProjectCatalog } from "../components/ProjectCatalog";
 import { projectArchiveItems } from "../data/projectArchive";
@@ -16,11 +17,11 @@ export default function ProjectsPage() {
     <main id="main" className="wrap interior">
       <header className="interior-head project-intro">
         <div>
-          <p className="eyebrow">Work</p>
+          <Pixel name="folder" />
           <h1>Projects</h1>
           <p>
-            Selected work across numerical optimization, operating systems, applied AI, and
-            robotics.
+            From a rover we tested in the field to a solver I wrote in C++, here’s what I built and
+            how it worked.
           </p>
         </div>
         <Link href="/projects/archive" className="button button-outline">

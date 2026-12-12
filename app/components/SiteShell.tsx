@@ -1,29 +1,25 @@
 import Link from "next/link";
-import Image from "next/image";
+import { ArrowUpRight, ArrowUp, Mail } from "lucide-react";
 import { identity } from "../data/site";
 import { ThemeToggle } from "./Appearance";
 import { MainNav } from "./MainNav";
+import { Pixel } from "./Pixel";
 
 export function SiteHeader() {
   return (
-    <header className="site-head">
+    <header className="site-head" id="top">
       <div className="wrap site-head-inner">
         <Link href="/" className="brand" aria-label="Shoaib SSM, home">
-          <Image
-            className="brand-medallion"
-            src="/images/ssm-medallion.webp"
-            alt=""
-            width={48}
-            height={48}
-            unoptimized
-          />
-          shoaibssm<span className="brand-period">.</span>
+          <Pixel name="visitor" />
+          <span>
+            shoaib<span className="accent">.</span>ssm
+          </span>
         </Link>
         <MainNav />
         <div className="header-actions">
           <ThemeToggle />
-          <a href={identity.resume} className="resume-link">
-            Résumé <span aria-hidden="true">↗</span>
+          <a href={identity.resume} target="_blank" rel="noopener" className="resume-link">
+            Résumé <ArrowUpRight aria-hidden="true" size={17} />
           </a>
         </div>
       </div>
@@ -38,24 +34,30 @@ export function SiteFooter() {
         <div className="footer-main">
           <div>
             <p className="eyebrow">Contact</p>
-            <h2>Get in touch.</h2>
+            <h2>
+              Say hello
+              <span className="cursor" aria-hidden="true">
+                _
+              </span>
+            </h2>
+            <p>Have a research question or a project in mind?</p>
           </div>
-          <div className="footer-contact">
-            <p>I’m open to research collaborations and engineering opportunities.</p>
-            <a className="button button-primary" href={`mailto:${identity.email}`}>
-              Send an email <span aria-hidden="true">↗</span>
-            </a>
-          </div>
+          <a className="button button-primary" href={`mailto:${identity.email}`}>
+            <Mail size={18} aria-hidden="true" /> {identity.email}
+          </a>
         </div>
         <div className="footer-bottom">
-          <Link href="/" className="footer-name">
-            {identity.name}
-          </Link>
+          <span>
+            © {new Date().getFullYear()} {identity.name}
+          </span>
           <div>
             <a href={identity.github}>GitHub ↗</a>
             <a href={identity.linkedin}>LinkedIn ↗</a>
             <a href={identity.leetcode}>LeetCode ↗</a>
           </div>
+          <a href="#top">
+            Back to top <ArrowUp size={15} aria-hidden="true" />
+          </a>
         </div>
       </div>
     </footer>

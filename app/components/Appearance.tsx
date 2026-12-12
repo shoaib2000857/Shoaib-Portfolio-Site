@@ -8,8 +8,8 @@ export function Appearance({ children }: { children: ReactNode }) {
   return (
     <ThemeProvider
       attribute="data-theme"
-      storageKey="shoaib-appearance-space"
-      defaultTheme="dark"
+      storageKey="shoaib-pixel-theme"
+      defaultTheme="light"
       enableSystem
     >
       {children}
@@ -30,7 +30,7 @@ export function ThemeToggle() {
       aria-label={mounted ? `Switch to ${dark ? "light" : "dark"} theme` : "Change theme"}
       onClick={() => setTheme(dark ? "light" : "dark")}
     >
-      {dark ? <Sun size={16} aria-hidden="true" /> : <Moon size={16} aria-hidden="true" />}
+      {dark ? <Sun size={20} aria-hidden="true" /> : <Moon size={20} aria-hidden="true" />}
     </button>
   );
 }

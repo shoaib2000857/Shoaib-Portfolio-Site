@@ -12,7 +12,7 @@ export const identity = {
 
 export const proofPoints = [
   {
-    value: "2",
+    value: "3",
     label: "arXiv preprints",
     detail: "White-box and black-box LLM reliability",
     href: "https://arxiv.org/abs/2604.06277",
@@ -39,7 +39,7 @@ export const featuredWork = [
     description:
       "I study whether hallucination signals can be read from transformer hidden states—and what a system should do when those signals say an answer is unreliable.",
     outcome:
-      "Two arXiv preprints spanning internal representation probes and black-box behavioral detection.",
+      "Three arXiv preprints spanning internal representation probes and black-box behavioral detection.",
     flow: ["Prompt", "Hidden states", "Probe", "Reliability signal"],
     tags: ["PyTorch", "Transformers", "Evaluation", "Calibration"],
     primaryHref: "https://arxiv.org/abs/2604.06277",
@@ -55,7 +55,7 @@ export const featuredWork = [
     description:
       "A hybrid edge–cloud rover that combines LiDAR, depth sensing, GPS, computer vision, autonomous navigation, and human takeover for perimeter monitoring.",
     outcome:
-      "Led the system from hardware integration to field testing, a first-prize finish at Prakalp 2025, a conference presentation, and a published Indian patent application.",
+      "I led Team Aston through field trials, where the rover completed 97% of waypoints. We won first prize at Prakalp 2025, presented at IEEE ICESAIA 2026 and published Indian patent application 202541112724 A.",
     flow: ["Sense", "Perceive", "Navigate", "Supervise"],
     tags: ["Jetson Nano", "Pixhawk", "LiDAR", "OpenCV", "WebSockets"],
     primaryHref: "https://rakshak.shoaibssm.me",
@@ -71,7 +71,7 @@ export const featuredWork = [
     description:
       "An analyst-facing system for detecting AI-generated misinformation, mapping coordinated narratives, explaining risk, and preserving an auditable decision trail.",
     outcome:
-      "Built with the winning Smart India Hackathon 2025 team and now continuing beyond the hackathon under the AICTE Cyber Security Cell.",
+      "Our team, ASHTOJ, won Smart India Hackathon 2025. I’m continuing the work with the AICTE Cyber Security Cell, focusing on how analysts check a source and follow the evidence behind a flag.",
     flow: ["Ingest", "Detect", "Correlate", "Explain"],
     tags: ["FastAPI", "Next.js", "PyTorch", "SSE", "Graph intelligence"],
     primaryHref: "https://github.com/Team-ASHTOJ/TattvaDrishti",
@@ -114,6 +114,40 @@ export const supportingWork = [
 
 export const papers = [
   {
+    number: "2612.11983",
+    shortTitle: "Do internal representations reveal hallucinations?",
+    question:
+      "Can we spot an unreliable answer in a model’s activations, and what changes when we intervene?",
+    date: "December 2026",
+    title:
+      "Do Internal Representations Reveal Hallucinations? Predictive, Geometric, and Intervention Evidence Across LLMs",
+    description:
+      "We trained small classifiers on hidden states, disabled selected neurons and studied the geometry of LLaMA-2 embeddings. The detector retained a signal on held-out TruthfulQA questions, although performance dropped when we switched from similarity scores to the dataset’s own labels.",
+    metrics: [
+      ["2,317", "QA examples"],
+      ["0.8462", "pseudo-label AUROC"],
+      ["0.7731", "TruthfulQA AUROC"],
+    ],
+    href: "https://arxiv.org/abs/2612.11983",
+  },
+  {
+    number: "2606.07528",
+    shortTitle: "BEACON",
+    question:
+      "What can repeated answers reveal about reliability when a model’s internal representations are unavailable?",
+    date: "June 2026",
+    title:
+      "BEACON: Behavioral Entropy Aggregation for Cross-Model Hallucination Detection in Large Language Models",
+    description:
+      "A black-box detector built from semantic entropy, embedding geometry, chain-of-thought consistency, and paraphrase stability—useful when model internals are unavailable.",
+    metrics: [
+      ["0.8123", "AUROC"],
+      ["7,617", "labeled examples"],
+      ["7", "benchmarks"],
+    ],
+    href: "https://arxiv.org/abs/2606.07528",
+  },
+  {
     number: "2604.06277",
     shortTitle: "Detecting hallucinations from inside a model",
     question:
@@ -130,22 +164,6 @@ export const papers = [
     ],
     href: "https://arxiv.org/abs/2604.06277",
   },
-  {
-    number: "2606.07528",
-    shortTitle: "BEACON",
-    question:
-      "What can repeated answers reveal about reliability when a model’s internal representations are unavailable?",
-    date: "June 2026",
-    title: "BEACON: Behavioral Entropy Aggregation for Cross-Model Hallucination Detection",
-    description:
-      "A black-box detector built from semantic entropy, embedding geometry, chain-of-thought consistency, and paraphrase stability—useful when model internals are unavailable.",
-    metrics: [
-      ["0.8123", "AUROC"],
-      ["7,617", "labeled examples"],
-      ["7", "benchmarks"],
-    ],
-    href: "https://arxiv.org/abs/2606.07528",
-  },
 ] as const;
 
 export const experience = [
@@ -154,14 +172,14 @@ export const experience = [
     role: "Research Intern",
     org: "LLM Lens",
     description:
-      "Building hidden-state extraction, probe training, transfer evaluation, and calibration pipelines for LLM hallucination detection across datasets and model families.",
+      "I train probes on the hidden states of language models and test whether they can still flag unreliable answers when the questions or the model change.",
   },
   {
     period: "Jun 2026 — now",
     role: "Cyber Security Intern",
     org: "AICTE Cyber Security Cell",
     description:
-      "Continuing TattvaDrishti beyond SIH: literature grounding, misinformation analysis, source verification, and productization for real analyst workflows.",
+      "I’m extending TattvaDrishti so analysts can trace where a claim started and see which accounts amplified it.",
   },
   {
     period: "Sep 2025 — now",

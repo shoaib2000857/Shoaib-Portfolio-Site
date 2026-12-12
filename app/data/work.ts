@@ -27,7 +27,7 @@ export const projects: Work[] = [
     approach:
       "The engine uses sparse representations, configurable execution backends, and numerical instrumentation to make it possible to study where different solver strategies spend their time.",
     result:
-      "The core supports linear and convex quadratic programming, including mixed-integer variants. Development explores GPU-native sparse computation and adaptive algorithm selection.",
+      "The core handles linear and convex quadratic problems, including mixed-integer variants. I ran 108 comparisons with HiGHS and SCIP, recording verification results and failures alongside timings for CPU and CUDA configurations.",
     links: [],
     privateSource: true,
   },
@@ -76,7 +76,7 @@ export const projects: Work[] = [
     approach:
       "A modular Rust control plane uses a daemon, a command-line interface, and versioned Unix-domain socket IPC. Execution, scheduling, isolation, and telemetry are modeled as separate responsibilities.",
     result:
-      "The initial control plane implements versioned local communication over Unix sockets. Keeping the protocol separate from the CLI gives the daemon a stable interface as scheduling and isolation work evolves.",
+      "I tested the experimental runtime across 100 synthetic session cycles. The 95th percentile for lifecycle latency was about 148 ms under that workload. The runtime also supports isolated Git worktrees, session recovery and shared inference.",
     privateSource: true,
     links: [],
   },
@@ -182,8 +182,26 @@ export const projects: Work[] = [
       "A probe reads internal representations from a language model. The study separates changes in dataset from changes in model family and parameter updates so those effects can be evaluated independently.",
     result:
       "The evaluation examines discrimination and calibration, including comparisons with blinded human judgments. Model transfer and adaptation remain active research questions.",
-    privateSource: true,
-    links: [],
+    links: [
+      {
+        label: "Research artifacts",
+        href: "https://github.com/shoaib2000857/llm-lens-hallucination-probes",
+      },
+    ],
+  },
+  {
+    slug: "orbital",
+    name: "Orbital",
+    category: "Spaceflight simulation",
+    area: "Systems",
+    summary:
+      "A prototype for finding close approaches between objects in low Earth orbit and comparing possible avoidance maneuvers.",
+    stack: ["Python", "React", "TypeScript"],
+    approach:
+      "The simulation estimates where each object will be, narrows the search to nearby pairs and refines the time of closest approach. A 3D globe puts these encounters in context.",
+    result:
+      "The prototype uses a synthetic catalog to explore how a small change in velocity affects collision probability. It’s an experiment in orbital mechanics, with no operational flight validation.",
+    links: [{ label: "Public repository", href: "https://github.com/shoaib2000857/orbital" }],
   },
   {
     slug: "caflow",

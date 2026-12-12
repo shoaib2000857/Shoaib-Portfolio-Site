@@ -3,6 +3,8 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Stack } from "../../components/WorkCard";
 import { projects } from "../../data/work";
+import { ObjectiveField } from "../../components/ObjectiveField";
+import { ProjectArt } from "../../components/ProjectArt";
 import { RadarComparison } from "../../components/RadarComparison";
 
 type Props = { params: { slug: string } };
@@ -52,6 +54,8 @@ export default function ProjectPage({ params }: Props) {
         )}
       </header>
       <div className="reading-column">
+        {project.slug === "niryukti" && <ObjectiveField />}
+        {project.slug === "tattvadrishti" && <ProjectArt slug={project.slug} />}
         {project.slug === "sarpulse" && <RadarComparison />}
         <section data-reveal>
           <h2>Approach</h2>

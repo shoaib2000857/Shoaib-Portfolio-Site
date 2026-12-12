@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Pixel } from "../components/Pixel";
 import Link from "next/link";
 import { capabilities, education, experience, identity } from "../data/site";
 
@@ -15,11 +16,15 @@ export default function AboutPage() {
         <p className="eyebrow">About · {identity.location}</p>
         <h1>{identity.name}</h1>
         <p>
-          I’m a computer science and data science student interested in what happens when research
-          meets a real constraint. That might be a noisy sensor, limited compute, a model that needs
-          to admit uncertainty, or a user who needs a result they can verify.
+          I study computer science at KMIT and data science at IIT Madras. At LLM Lens, I research
+          what happens inside a language model when it gets an answer wrong. I also build systems
+          like{" "}
+          <Link className="accent" href="/projects/cerynthos">
+            CerynthOS
+          </Link>
+          , a Linux runtime for AI agents.
         </p>
-        <a href={identity.resume} className="button button-outline">
+        <a download href={identity.resume} className="button button-outline">
           Download résumé <span aria-hidden="true">↗</span>
         </a>
       </header>
@@ -42,9 +47,12 @@ export default function AboutPage() {
           ))}
         </div>
       </section>
-      <section className="section-space">
+      <section id="education" className="section-space">
         <div className="section-head">
-          <h2>Education</h2>
+          <h2>
+            <Pixel name="cap" />
+            Education
+          </h2>
         </div>
         <div className="research-questions">
           {education.map((entry) => (
@@ -60,7 +68,10 @@ export default function AboutPage() {
       </section>
       <section className="section-space">
         <div className="section-head">
-          <h2>Milestones</h2>
+          <h2>
+            <Pixel name="trophy" />
+            Milestones
+          </h2>
         </div>
         <ul className="milestones">
           <li>
