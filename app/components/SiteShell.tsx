@@ -18,9 +18,9 @@ export function SiteHeader() {
         <MainNav />
         <div className="header-actions">
           <ThemeToggle />
-          <a href={identity.resume} target="_blank" rel="noopener" className="resume-link">
+          <Link href={identity.resume} className="resume-link">
             Résumé <ArrowUpRight aria-hidden="true" size={17} />
-          </a>
+          </Link>
         </div>
       </div>
     </header>
