@@ -21,9 +21,9 @@ export default function AboutPage() {
           days I run Arch Linux, study computer science at KMIT and data science at IIT Madras, and
           research what happens inside a language model when it gets an answer wrong.
         </p>
-        <a download href={identity.resume} className="button button-outline">
-          Download résumé <span aria-hidden="true">↗</span>
-        </a>
+        <Link href={identity.resume} className="button button-outline">
+          View résumé <span aria-hidden="true">↗</span>
+        </Link>
       </header>
       <section id="experience">
         <div className="section-head">
