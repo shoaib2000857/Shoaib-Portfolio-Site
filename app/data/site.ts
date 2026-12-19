@@ -4,7 +4,7 @@ export const identity = {
   role: "AI researcher & systems engineer",
   location: "Hyderabad, India",
   email: "shoaibkulsums@gmail.com",
-  resume: "/resume/Shoaib_Sadiq_Salehmohamed_Resume.pdf",
+  resume: "/resume",
   github: "https://github.com/shoaib2000857",
   linkedin: "https://www.linkedin.com/in/shoaib-ssm/",
   leetcode: "https://leetcode.com/u/Shoaib_SSM/",
