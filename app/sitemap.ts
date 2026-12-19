@@ -8,6 +8,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/projects/archive",
     "/research",
     "/about",
+    "/resume",
     ...projects.map(({ slug }) => `/projects/${slug}`),
   ].map((path) => ({ url: `https://shoaibssm.me${path}` }));
 }
